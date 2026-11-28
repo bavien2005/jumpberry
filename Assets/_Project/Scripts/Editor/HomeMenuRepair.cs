@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using PixelAdventure.UI;
+using PixelAdventure.Audio;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -94,7 +95,7 @@ namespace PixelAdventure.Editor
                         Check(hits.Any(hit => hit.gameObject == next.gameObject), "Next button receives UI pointer raycasts");
                         ExecuteEvents.Execute(next.gameObject, pointer, ExecuteEvents.pointerDownHandler);
                         Check(next.transform.Find("Artwork").localScale.x < 1, "Button compresses on pointer down");
-                        Check(Object.FindFirstObjectByType<AudioSource>().isPlaying, "Button press plays audio in the main editor");
+                        Check(AudioManager.Instance != null ? AudioManager.Instance.EffectsSource.isPlaying : Object.FindFirstObjectByType<AudioSource>().isPlaying, "Button press plays audio in the main editor");
                         ExecuteEvents.Execute(next.gameObject, pointer, ExecuteEvents.pointerUpHandler);
                         next.onClick.Invoke();
                         Check(controller.PreviewIndex == 1, "Next button previews Ninja Frog");

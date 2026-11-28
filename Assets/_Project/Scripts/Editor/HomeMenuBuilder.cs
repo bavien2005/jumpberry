@@ -70,7 +70,7 @@ namespace PixelAdventure.Editor
 
                 var root = new GameObject("Home Menu");
                 HomeMenuController controller = root.AddComponent<HomeMenuController>();
-                var cameraGO = new GameObject("Main Camera", typeof(Camera), typeof(AudioListener), typeof(AudioSource));
+                var cameraGO = new GameObject("Main Camera", typeof(Camera), typeof(AudioListener));
                 cameraGO.transform.SetParent(root.transform);
                 cameraGO.tag = "MainCamera";
                 Camera camera = cameraGO.GetComponent<Camera>();
@@ -80,11 +80,7 @@ namespace PixelAdventure.Editor
                 camera.transform.position = new Vector3(0, 0, -10);
                 camera.cullingMask = 0;
                 camera.allowHDR = camera.allowMSAA = false;
-                audio = cameraGO.GetComponent<AudioSource>();
-                audio.playOnAwake = false;
-                audio.spatialBlend = 0;
-                audio.volume = 0.65f;
-                audio.ignoreListenerPause = true;
+                audio = AudioSetup.Attach(root, "HomeMusic", 0.65f).EffectsSource;
 
                 var events = new GameObject("Event System", typeof(EventSystem), typeof(InputSystemUIInputModule));
                 events.transform.SetParent(root.transform);
@@ -103,7 +99,7 @@ namespace PixelAdventure.Editor
                     AssetDatabase.LoadAssetAtPath<Sprite>("Assets/Pixel Adventure 1/Assets/Background/Brown.png"));
                 Stretch(surround.rectTransform);
                 surround.type = UnityEngine.UI.Image.Type.Tiled;
-                surround.color = new Color(0.92f, 0.86f, 0.84f);
+                surround.color = Color.white;
                 RectTransform safe = Rect("Device Safe Area", canvasRect, default);
                 Stretch(safe);
                 RectTransform design = Rect("Menu Design 1672x941", safe, new Rect(0, 0, DesignSize.x, DesignSize.y));
@@ -173,6 +169,7 @@ namespace PixelAdventure.Editor
                 }
 
                 BuildChapters(home, design, controller);
+                ConfigureFullScreenBackground(controller);
                 BuildDialog(design, controller);
                 controller.PreviewCharacter(0);
                 controller.CloseDialog();
@@ -222,6 +219,7 @@ namespace PixelAdventure.Editor
             var parts = new (string name, Rect rect)[]
             {
                 ("Background", new Rect(0, 0, 1672, 941)),
+                ("Ground", new Rect(0, 892, 1672, 49)),
                 ("ArrowLeft", new Rect(69, 239, 117, 120)),
                 ("ArrowRight", new Rect(502, 239, 119, 120)),
                 ("MaskDude", new Rect(220, 173, 250, 161)),
@@ -253,6 +251,7 @@ namespace PixelAdventure.Editor
                 rect = new Rect(part.rect.x, DesignSize.y - part.rect.yMax, part.rect.width, part.rect.height),
                 alignment = SpriteAlignment.Center,
                 pivot = new Vector2(0.5f, 0.5f),
+                border = part.name == "Ground" ? new Vector4(0, 0, 0, 35) : Vector4.zero,
                 spriteID = previous.TryGetValue(part.name, out GUID id) ? id : GUID.Generate()
             }).ToArray();
             provider.SetSpriteRects(spriteRects);

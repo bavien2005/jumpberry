@@ -3,17 +3,14 @@ using PixelAdventure.UI;
 using UnityEditor;
 using UnityEditor.Events;
 using UnityEngine;
-using UnityEngine.EventSystems;
-using UnityEngine.InputSystem.UI;
 using UnityEngine.UI;
-using Object = UnityEngine.Object;
 
 namespace PixelAdventure.Editor
 {
     public static partial class HomeMenuBuilder
     {
         private const string ChapterMapBackplatePath = ArtPath + "/ChapterMapBackplate.png";
-        private const string ChapterRunPrefabPath = UiPrefabsPath + "/ChapterRun.prefab";
+        private const string ChapterRunPrefabPath = UiPrefabsPath + "/GameplayUI.prefab";
         private static Dictionary<string, Sprite> chapterArt;
         private static Sprite enterChapterArtwork;
 
@@ -26,7 +23,7 @@ namespace PixelAdventure.Editor
             {
                 ("Back", new Rect(68, 67, 124, 126)),
                 ("Title", new Rect(518, 49, 638, 142)),
-                ("TitleFill", new Rect(1065, 83, 44, 68)),
+                ("TitleFill", new Rect(576, 80, 18, 90)),
                 ("Progress", new Rect(586, 200, 500, 88)),
                 ("ProgressFill", new Rect(1026, 225, 39, 32)),
                 ("Complete", new Rect(127, 381, 177, 185)),
@@ -81,7 +78,6 @@ namespace PixelAdventure.Editor
             }
 
             controller.chapterMap = BuildChapterMap(design, controller);
-            controller.chapterRunPrefab = BuildChapterRun();
         }
 
         private static ChapterMapView BuildChapterMap(Transform design, HomeMenuController controller)
@@ -152,68 +148,10 @@ namespace PixelAdventure.Editor
             view.rewardName = Text("Reward Name", reward.transform, new Rect(179, 64, 286, 48), "", 34, Ink);
             view.rewardHeading.alignment = view.rewardName.alignment = TextAnchor.MiddleLeft;
             view.rewardLock = Image("Reward Lock", reward.transform, new Rect(467, 40, 63, 73), chapterArt["RewardLock"]).gameObject;
+            ConfigureChapterReplayUi(view, controller);
             page.gameObject.SetActive(false);
             return view;
         }
 
-        private static ChapterRun BuildChapterRun()
-        {
-            var root = new GameObject("Chapter Run");
-            ChapterRun run = root.AddComponent<ChapterRun>();
-            AudioSource menuAudio = audio;
-            try
-            {
-                audio = root.AddComponent<AudioSource>();
-                audio.playOnAwake = false;
-                audio.volume = menuAudio.volume;
-                var events = new GameObject("Level UI Event System", typeof(EventSystem), typeof(InputSystemUIInputModule));
-                events.transform.SetParent(root.transform);
-                events.SetActive(false);
-                RectTransform canvasRect = Rect("Level UI", root.transform, default);
-                Canvas canvas = canvasRect.gameObject.AddComponent<Canvas>();
-                canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-                canvas.sortingOrder = 20;
-                canvasRect.gameObject.AddComponent<GraphicRaycaster>();
-                var scaler = canvasRect.gameObject.AddComponent<CanvasScaler>();
-                scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-                scaler.referenceResolution = DesignSize;
-                scaler.matchWidthOrHeight = 0.5f;
-                RectTransform safe = Rect("Device Safe Area", canvasRect, default);
-                Stretch(safe);
-                RectTransform design = Rect("Level UI Design", safe, new Rect(0, 0, 1672, 941));
-                design.anchorMin = design.anchorMax = design.pivot = new Vector2(0.5f, 0.5f);
-                design.anchoredPosition = Vector2.zero;
-                HomeMenuLayout layout = canvasRect.gameObject.AddComponent<HomeMenuLayout>();
-                layout.safeArea = safe;
-                layout.design = design;
-
-                Button back = ArtworkButton("Return to Chapter Map", design, new Rect(48, 42, 93, 95), chapterArt["Back"]);
-                UnityEventTools.AddPersistentListener(back.onClick, run.ReturnToMap);
-                Image shade = Solid("Level Results", design, new Rect(0, 0, 1672, 941), new Color(0.12f, 0.08f, 0.18f, 0.78f));
-                shade.raycastTarget = true;
-                Image panel = Solid("Result Panel", shade.transform, new Rect(396, 247, 880, 447), Cream);
-                Outline(panel.gameObject, Ink, new Vector2(5, -5));
-                Text title = Text("Result Title", panel.transform, new Rect(30, 27, 820, 78), "", 47, Ink);
-                Text message = Text("Result Message", panel.transform, new Rect(30, 112, 820, 64), "", 34, Ink);
-                Button action = ArtworkButton("Continue or Retry", panel.transform, new Rect(210, 188, 460, 112), chapterArt["Play"]);
-                Transform actionArt = action.transform.Find("Artwork");
-                Image("Action Background", actionArt, new Rect(48, 20, 365, 64), chapterArt["PlayFill"]);
-                Text actionLabel = Text("Action Label", actionArt, new Rect(35, 20, 390, 64), "", 36, Color.white);
-                UnityEventTools.AddPersistentListener(action.onClick, run.Continue);
-                Button returnButton = SolidButton("Back to Map", panel.transform, new Rect(290, 326, 300, 68), "VỀ BẢN ĐỒ");
-                UnityEventTools.AddPersistentListener(returnButton.onClick, run.ReturnToMap);
-                run.Configure(back.gameObject, shade.gameObject, events.GetComponent<EventSystem>(), title, message, actionLabel, action);
-                back.gameObject.SetActive(false);
-                shade.gameObject.SetActive(false);
-                GameObject prefab = PrefabUtility.SaveAsPrefabAsset(root, ChapterRunPrefabPath);
-                Require(prefab != null, "Chapter Run prefab could not be saved.");
-                return prefab.GetComponent<ChapterRun>();
-            }
-            finally
-            {
-                audio = menuAudio;
-                Object.DestroyImmediate(root);
-            }
-        }
     }
 }

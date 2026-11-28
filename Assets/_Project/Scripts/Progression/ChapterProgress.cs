@@ -18,8 +18,12 @@ namespace PixelAdventure.UI
 
         public static bool CompleteLevel(int chapter, int level, int levelCount)
         {
-            if (chapter != CompletedChapters || level < 0 || level >= levelCount
-                || level != CompletedLevels(chapter, levelCount))
+            if (chapter < 0 || chapter > CompletedChapters || level < 0 || level >= levelCount)
+                return false;
+            int previous = CompletedLevels(chapter, levelCount);
+            if (level < previous)
+                return true;
+            if (chapter != CompletedChapters || level != previous)
                 return false;
 
             int completed = level + 1;

@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace PixelAdventure.UI
 {
@@ -7,11 +8,18 @@ namespace PixelAdventure.UI
     {
         public RectTransform safeArea;
         public RectTransform design;
+        public Image ground;
         public Vector2 referenceSize = new(1672, 941);
 
         private Rect previousSafeArea;
         private Vector2 previousAvailableSize;
         private Vector2Int previousScreenSize;
+
+        private void OnEnable()
+        {
+            previousAvailableSize = Vector2.zero;
+            previousScreenSize = Vector2Int.zero;
+        }
 
         private void LateUpdate()
         {
@@ -39,6 +47,15 @@ namespace PixelAdventure.UI
 
             float scale = Mathf.Min(available.x / referenceSize.x, available.y / referenceSize.y);
             design.localScale = Vector3.one * scale;
+            if (ground != null)
+            {
+                // Keep the grass aligned with the artwork and extend the soil to the physical screen edge.
+                RectTransform canvasRect = (RectTransform)transform;
+                Vector3 grassTop = canvasRect.InverseTransformPoint(
+                    design.TransformPoint(new Vector3(-referenceSize.x * 0.5f, referenceSize.y * 0.5f - 892)));
+                ground.rectTransform.sizeDelta = new Vector2(0, Mathf.Max(0, grassTop.y - canvasRect.rect.yMin));
+                ground.pixelsPerUnitMultiplier = 1 / scale;
+            }
             previousAvailableSize = available;
         }
     }

@@ -48,7 +48,6 @@ namespace PixelAdventure.UI
         public Sprite chapterStartArtwork;
         public GameObject homePage;
         public ChapterMapView chapterMap;
-        public ChapterRun chapterRunPrefab;
 
         [Header("Dialog")]
         public GameObject dialog;
@@ -76,18 +75,16 @@ namespace PixelAdventure.UI
             selectedIndex = Array.FindIndex(characters, character => character.id == selectedId);
             if (selectedIndex < 0 || !IsOwned(selectedIndex))
                 selectedIndex = 0;
+            chapterMap.gameObject.SetActive(false);
+            homePage.SetActive(true);
             CloseDialog();
             PreviewCharacter(selectedIndex);
             RefreshChapters();
             for (int index = 0; index < ownedCardBadges.Length; index++)
                 ownedCardBadges[index].SetActive(IsOwned(index + 1));
 
-            ChapterRun run = FindFirstObjectByType<ChapterRun>();
-            if (run != null && run.ReturningToMap)
-            {
-                OpenChapter(run.ChapterIndex);
-                Destroy(run.gameObject);
-            }
+            if (ChapterRun.TryConsumeReturningChapter(out int returningChapter))
+                OpenChapter(returningChapter);
         }
 
         private void Update()
@@ -171,7 +168,8 @@ namespace PixelAdventure.UI
             activeChapter = index;
             string[] levels = chapters[index].levelScenes;
             int completed = ChapterProgress.CompletedLevels(index, levels.Length);
-            chapterMap.Show(index, completed, levels.Length, CanPlayLevel(levels, completed),
+            chapterMap.Show(index, completed, levels.Length, Array.ConvertAll(levels, scene =>
+                !string.IsNullOrEmpty(scene) && Application.CanStreamedLevelBeLoaded(scene)),
                 characters[selectedIndex], characters[index + 1]);
             homePage.SetActive(false);
             if (EventSystem.current != null)
@@ -186,33 +184,32 @@ namespace PixelAdventure.UI
                 EventSystem.current.SetSelectedGameObject(chapters[activeChapter].button.gameObject);
         }
 
-        public void PlayNextLevel()
+        public void PlayNextLevel() => PlaySelectedLevel();
+
+        public void PlaySelectedLevel()
         {
             if (loading || !chapterMap.gameObject.activeSelf || IsDialogOpen)
                 return;
 
             string[] levels = chapters[activeChapter].levelScenes;
             int completed = ChapterProgress.CompletedLevels(activeChapter, levels.Length);
-            if (completed == levels.Length)
-            {
-                CloseChapter();
+            int selected = chapterMap.SelectedLevel;
+            if (selected < 0 || selected >= levels.Length || selected > completed)
                 return;
-            }
-            if (!CanPlayLevel(levels, completed))
+            if (!CanPlayLevel(levels, selected))
             {
-                ShowDialog($"MÀN {completed + 1}", "Màn này đang được xây dựng.");
+                ShowDialog($"MÀN {selected + 1}", "Màn này đang được xây dựng.");
                 return;
             }
 
             loading = true;
             PlayerPrefs.SetString(SelectedCharacterKey, characters[selectedIndex].id);
             PlayerPrefs.Save();
-            ChapterRun run = Instantiate(chapterRunPrefab);
-            run.Begin(activeChapter, levels, completed, characters[activeChapter + 1].displayName);
+            ChapterRun.StartChapter(activeChapter, levels, selected, characters[activeChapter + 1].displayName);
         }
 
         private static bool CanPlayLevel(string[] levels, int index) =>
-            index < levels.Length && !string.IsNullOrEmpty(levels[index])
+            index >= 0 && index < levels.Length && !string.IsNullOrEmpty(levels[index])
             && Application.CanStreamedLevelBeLoaded(levels[index]);
 
         private void RefreshChapters()

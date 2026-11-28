@@ -1,3 +1,4 @@
+using PixelAdventure.Audio;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
@@ -13,6 +14,10 @@ namespace PixelAdventure.UI
         [SerializeField] private AudioClip pressSound;
         [SerializeField] private AudioClip releaseSound;
         [SerializeField] private AudioClip lockedSound;
+        [Tooltip("Audio Library names. Leave empty to use the individual clips above.")]
+        [SerializeField] private string pressSoundName;
+        [SerializeField] private string releaseSoundName;
+        [SerializeField] private string lockedSoundName;
         [SerializeField] private bool locked;
 
         private Button button;
@@ -30,6 +35,9 @@ namespace PixelAdventure.UI
             pressSound = down;
             releaseSound = up;
             lockedSound = denied;
+            pressSoundName = down != null ? down.name : string.Empty;
+            releaseSoundName = up != null ? up.name : string.Empty;
+            lockedSoundName = denied != null ? denied.name : string.Empty;
         }
 
         public void SetLocked(bool value) => locked = value;
@@ -70,7 +78,7 @@ namespace PixelAdventure.UI
             targetScale = restingScale * 0.94f;
             artwork.localScale = targetScale;
             artwork.anchoredPosition = restingPosition + new Vector2(0, -3);
-            Play(pressSound, 0.8f);
+            Play(pressSoundName, pressSound, 0.8f);
         }
 
         public void OnPointerUp(PointerEventData eventData)
@@ -108,12 +116,15 @@ namespace PixelAdventure.UI
         {
             pressed = false;
             targetScale = restingScale;
-            Play(locked ? lockedSound : releaseSound, 1);
+            Play(locked ? lockedSoundName : releaseSoundName, locked ? lockedSound : releaseSound, 1);
         }
 
-        private void Play(AudioClip clip, float volume)
+        private void Play(string soundName, AudioClip clip, float volume)
         {
-            if (audioSource != null && clip != null && isActiveAndEnabled)
+            if (!isActiveAndEnabled) return;
+            if (AudioManager.Instance != null && AudioManager.Instance.TryPlaySound(soundName, volume))
+                return;
+            if (audioSource != null && audioSource.isActiveAndEnabled && clip != null)
                 audioSource.PlayOneShot(clip, volume);
         }
 

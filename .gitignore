@@ -133,3 +133,8 @@ Thumbs.db
 
 # Additional Unity generated files
 /UIElementsSchema/
+
+# Local recovery scenes and generated audio previews
+/Assets/_Recovery/
+/Assets/_Recovery.meta
+/output/

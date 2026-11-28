@@ -389,6 +389,28 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: Ground
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1672
+        height: 49
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 35}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b5bb7aff8af16284ba40aa5919bb2833
+      internalID: 572131697
+      vertices: []
+      indices:
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
@@ -412,6 +434,7 @@ TextureImporter:
       CharacterCard1: -1321368937
       CharacterCard2: 2063851250
       CharacterCard3: -908921633
+      Ground: 572131697
       MaskDude: 102428968
       NamePlaque: -766673575
       SelectedButton: 1352750706
