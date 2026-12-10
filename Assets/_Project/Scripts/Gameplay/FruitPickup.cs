@@ -21,6 +21,7 @@ namespace PixelAdventure.Gameplay
             GameplayLevel level = FindFirstObjectByType<GameplayLevel>();
             if (!level.CollectFruit())
                 return;
+            level.Telemetry?.FruitCollected(this);
             collected = true;
             GetComponent<Collider2D>().enabled = false;
             SpriteAnimation animationPlayer = GetComponent<SpriteAnimation>();

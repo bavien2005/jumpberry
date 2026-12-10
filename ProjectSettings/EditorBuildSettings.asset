@@ -20,6 +20,30 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_Project/Scenes/Levels/Chapter01/Level 04 - Pink.unity
     guid: bbbc12993abd4f541acc847bde7aa877
+  - enabled: 1
+    path: Assets/_Project/Scenes/Levels/Chapter01/Level 05 - Blue.unity
+    guid: ad5182697f6c1954fabc980c4c7b2929
+  - enabled: 1
+    path: Assets/_Project/Scenes/Levels/Chapter01/Level 06 - Purple.unity
+    guid: 14bd64faa3d7cfe418e33688b8bf729b
+  - enabled: 1
+    path: Assets/_Project/Scenes/Levels/Chapter02/Level 01 - Orchard Run.unity
+    guid: 3e7d1e4563e497d4682b31b18c2acc11
+  - enabled: 1
+    path: Assets/_Project/Scenes/Levels/Chapter02/Level 02 - Windmill Mischief.unity
+    guid: 3c565c5607e32974db895bf4b4f95b37
+  - enabled: 1
+    path: Assets/_Project/Scenes/Levels/Chapter02/Level 03 - Jam Factory.unity
+    guid: 825da5faa6de40c49b60fc584b9853a8
+  - enabled: 1
+    path: Assets/_Project/Scenes/Levels/Chapter02/Level 04 - Double Trouble.unity
+    guid: 6219e44d795846f44b69cf0ed0360b69
+  - enabled: 1
+    path: Assets/_Project/Scenes/Levels/Chapter02/Level 05 - Triple Trouble.unity
+    guid: 7ec097833b1dbfc4c9dbab7225fd902b
+  - enabled: 1
+    path: Assets/_Project/Scenes/Levels/Chapter02/Level 06 - Last Laugh.unity
+    guid: 278acbf5f01f09c44998518d4ffdd06f
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0

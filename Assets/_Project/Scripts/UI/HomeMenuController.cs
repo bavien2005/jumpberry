@@ -1,4 +1,5 @@
 using System;
+using PixelAdventure.Monetization;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
@@ -25,6 +26,7 @@ namespace PixelAdventure.UI
             public Image artwork;
             public Sprite lockedArtwork;
             public Text progress;
+            public GameObject unlockedFooter;
         }
 
         public const string SelectedCharacterKey = "PixelAdventure.SelectedCharacter";
@@ -67,6 +69,9 @@ namespace PixelAdventure.UI
         public bool IsDialogOpen => dialog.activeSelf;
 
         private int CompletedChapters => ChapterProgress.CompletedChapters;
+        public bool IsCharacterOwned(int index) => index >= 0 && index < characters.Length && IsOwned(index);
+        public void OpenRewardDialog(string title,string message) => ShowDialog(title,message);
+        public void AcceptTrialCharacter(int index) { JumpberryTrialCharacter.Grant(characters[index].id); selectedIndex=index; PreviewCharacter(index); }
         private bool IsOwned(int index) => index == 0 || CompletedChapters >= characters[index].unlockAfterChapter;
 
         private void Start()
@@ -134,22 +139,26 @@ namespace PixelAdventure.UI
             alternateAction.SetActive(!(isDefault && selectedIndex == 0));
             characterActionLabel.text = owned
                 ? (selectedIndex == index ? "ĐANG CHỌN" : "CHỌN NHÂN VẬT")
-                : "MUA · 36.000đ";
-            characterAction.GetComponent<MenuButtonFeedback>().SetLocked(!owned);
+                : (JumpberryTrialCharacter.IsActive(characters[index].id) ? "ĐANG DÙNG THỬ" : "THỬ NHÂN VẬT");
+            characterAction.GetComponent<MenuButtonFeedback>().SetLocked(!owned && !JumpberryTrialCharacter.IsActive(characters[index].id));
         }
 
         public void ChooseCharacter()
         {
+            if (JumpberryTrialCharacter.IsActive(characters[previewIndex].id)) return;
             if (!IsOwned(previewIndex))
             {
+                var trial = GetComponent<JumpberryCharacterTrialOffer>();
+                if (trial != null && trial.Open(previewIndex)) return;
                 ShowDialog(characters[previewIndex].displayName.ToUpperInvariant(),
                     "Giá dự kiến 36.000đ\n\nHoàn thành Chương " + characters[previewIndex].unlockAfterChapter
                     + " để mở khóa nhân vật này.\n\nTính năng mua sẽ có khi game phát hành.");
                 return;
             }
 
+            JumpberryTrialCharacter.Clear();
             selectedIndex = previewIndex;
-            PlayerPrefs.SetString(SelectedCharacterKey, characters[selectedIndex].id);
+            if (IsOwned(selectedIndex)) PlayerPrefs.SetString(SelectedCharacterKey, characters[selectedIndex].id);
             PlayerPrefs.Save();
             PreviewCharacter(previewIndex);
         }
@@ -203,7 +212,7 @@ namespace PixelAdventure.UI
             }
 
             loading = true;
-            PlayerPrefs.SetString(SelectedCharacterKey, characters[selectedIndex].id);
+            if (IsOwned(selectedIndex)) PlayerPrefs.SetString(SelectedCharacterKey, characters[selectedIndex].id);
             PlayerPrefs.Save();
             ChapterRun.StartChapter(activeChapter, levels, selected, characters[activeChapter + 1].displayName);
         }
@@ -218,6 +227,9 @@ namespace PixelAdventure.UI
             {
                 bool locked = index > CompletedChapters;
                 chapters[index].artwork.sprite = locked ? chapters[index].lockedArtwork : chapterStartArtwork;
+                if (chapters[index].unlockedFooter != null) chapters[index].unlockedFooter.SetActive(!locked);
+                MenuArtworkMask shape = chapters[index].artwork.GetComponent<MenuArtworkMask>();
+                if (shape != null) shape.enabled = !locked;
                 chapters[index].button.GetComponent<MenuButtonFeedback>().SetLocked(locked);
                 int total = chapters[index].levelScenes.Length;
                 int completed = ChapterProgress.CompletedLevels(index, total);
@@ -240,6 +252,7 @@ namespace PixelAdventure.UI
 
         public void CloseDialog()
         {
+            GetComponent<JumpberryCharacterTrialOffer>()?.Close();
             bool wasOpen = dialog.activeSelf;
             dialog.SetActive(false);
             if (wasOpen && EventSystem.current != null)

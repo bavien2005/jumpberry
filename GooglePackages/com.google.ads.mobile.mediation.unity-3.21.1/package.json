@@ -1,0 +1,33 @@
+{
+  "name": "com.google.ads.mobile.mediation.unity",
+  "version": "3.21.1",
+  "displayName": "Google Mobile Ads UnityAds Mediation",
+  "keywords": [
+    "Google",
+    "Mobile",
+    "Ads",
+    "vh-name:GoogleMobileAdsMediationUnity Ads",
+    "vh-name:Google Mobile Ads Unity Ads Mediation"
+  ],
+  "author": {
+    "name": "Google LLC",
+    "url": "https://github.com/googleads/googleads-mobile-unity-mediation"
+  },
+  "description": "The Google Mobile Ads mediation plugin for Unity Ads package allows you to load and display ads from Unity using mediation, covering waterfall and bidding integrations.",
+  "documentationUrl": "https://developers.google.com/admob/unity/mediation/unity",
+  "changelogUrl": "https://developers.google.com/admob/unity/mediation/unity#unity-ads-unity-mediation-plugin-changelog",
+  "unity": "2022.3",
+  "unityRelease": "0f1",
+  "dependencies": {
+    "com.google.ads.mobile": "11.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/googleads/googleads-mobile-unity-mediation",
+    "revision": "5ea2cee74ee4f69319d5b8b6aaea935f909a7cb5"
+  },
+  "publishConfig": {
+    "registry": "https://package.openupm.com"
+  },
+  "_fingerprint": "a0f82e08311c951b23e0325bfffa0620210d1e3b"
+}

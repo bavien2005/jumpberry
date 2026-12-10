@@ -1,0 +1,20 @@
+Jumpberry - Chapter 2 Orchard
+
+Files used in the scene:
+- Orchard Sky.png: repeating far background, mint sky and distant hills.
+- Orchard Props.png: transparent props atlas, imported as individual editable sprites.
+- Pixel White.asset / Pixel Square.asset: simple native Unity shapes for pit shadows and confetti.
+
+The two PNG files were generated using the built-in image generation tool, then copied into this project. No external image service is needed at runtime. The original concept is a side-view 2D auto-runner with Pixel Adventure characters and terrain.
+
+Sky prompt:
+Production game background texture for Jumpberry, a cheerful 2D SIDE VIEW pixel-art orchard auto-runner. One wide 16:9 HORIZONTALLY SEAMLESS TILEABLE PANORAMA, scenery only, NO characters, NO ground/platforms, NO HUD, NO text or buttons. This will be the FAR parallax layer behind the gameplay. Top 60% airy mint/turquoise sky with a VERY subtle large diamond checker motif, a few chunky soft white pixel clouds. Lower 40% layers of distant rolling blue-green hills, faded orchard silhouettes with tiny strawberry red accents, a very small cream windmill with red roof in the distance. All scenery sits toward the bottom edge; plenty of quiet sky so foreground hazards and fruit remain legible. Pixel Adventure-like cute 16-bit game art, crisp pixel blocks, no brush strokes or blur. Palette: warm mint sky, light aqua clouds, atmospheric turquoise and sage greens, tiny muted warm red roof. Restrained contrast: FAR layer softer and lighter than foreground art. Strict orthographic flat side view. No foreground tree trunks, fences, paths, fruit icons or floating items. Design left and right edges to match seamlessly when repeated horizontally. Art extends completely to all edges.
+
+Props prompt:
+Production sprite atlas for a 2D SIDE-VIEW pixel-art orchard platform game called Jumpberry. A TRANSPARENT BACKGROUND PNG, arranged in a perfectly regular FOUR COLUMNS BY TWO ROWS grid: eight equal rectangular cells, one isolated prop per cell, generous transparent spacing, every object fully inside its own cell with a transparent margin. No cell borders, no ground plane, no lettering, no HUD, no shadows outside sprites. The objects share a crisp chunky colorful 16-bit Pixel Adventure-inspired style with dark plum outlines and visible square pixels. NOT 3D or isometric.
+Top row, left to right: (1) a lush round strawberry-fruit tree, thick brown trunk and dense lime/green crown with several large red strawberries; (2) a different lush orchard tree with taller irregular foliage, thick brown trunk, red fruit; (3) a small charming cream farm windmill building with terracotta red roof and four wooden sails; (4) a round low leafy strawberry bush with red berries.
+Bottom row, left to right: (5) one short horizontal wooden farm fence section, three posts and two rails, an isolated cutout; (6) one small cluster of grass with three white/yellow daisies, an isolated cutout; (7) a plain wooden directional sign board on a short post, completely BLANK face without text or arrows; (8) a simple wooden finish arch with two slim side posts and a black/cream checkered banner stretched horizontally above, no lettering.
+All props are front/side elevation suitable as background and decorative sprites in a side-scrolling game. Trees fill the upper row cells generously while retaining all branches inside the cell. Fence, flowers and sign are smaller items centered in lower cells, do not enlarge flowers to tree scale. Individual prop shadows may be drawn within their dark outlines, but the sheet background and spaces must have real alpha transparency. Use warm brown wood and vivid green foliage, palette harmony with mint sky and terracotta grass platforms. Keep the 4x2 grid exact, no extra duplicate objects.
+
+Editing:
+Open Level 01 - Orchard Run. Background layers, props, tilemaps, trigger lines, destinations, course markers and both thumb buttons are authored in the scene/prefabs. The near trees are deliberately faded so the playable character and collectible fruit remain readable. Character slide pose clips are native Unity .anim files under Animation/Runner.

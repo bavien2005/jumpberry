@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47aafcf9a6154acfa2ead09508eb902f, type: 3}
+  m_Name: FirebaseRemoteConfigSettings
+  m_EditorClassIdentifier: Assembly-CSharp::PixelAdventure.Services.FirebaseRemoteConfigSettings
+  enableRemoteConfig: 1
+  expectedProjectId: jumpberry-d0c6e
+  chapter1Movement: {fileID: 11400000, guid: 66dfef03fc1940bdabc7b83d60749893, type: 2}
+  chapter2Movement: {fileID: 11400000, guid: b654acc36e4342d598457deab08fc934, type: 2}
+  fetchIntervalSeconds: 43200
+  fetchTimeoutSeconds: 10
+  fetchInEditor: 1
+  editorFetchIntervalSeconds: 60
+  listenForRealtimeUpdates: 1

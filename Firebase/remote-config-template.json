@@ -1,0 +1,159 @@
+{
+  "parameters": {
+    "ch1_jump_speed": {
+      "defaultValue": {
+        "value": "5.8"
+      },
+      "valueType": "NUMBER"
+    },
+    "ch1_right_button_offset_x": {
+      "defaultValue": {
+        "value": "0"
+      },
+      "valueType": "NUMBER"
+    },
+    "jumpberry_remote_enabled": {
+      "defaultValue": {
+        "value": "true"
+      },
+      "valueType": "BOOLEAN"
+    },
+    "ch1_right_button_offset_y": {
+      "defaultValue": {
+        "value": "0"
+      },
+      "valueType": "NUMBER"
+    },
+    "ch1_jump_button_offset_x": {
+      "defaultValue": {
+        "value": "0"
+      },
+      "valueType": "NUMBER"
+    },
+    "ch1_jump_button_scale": {
+      "defaultValue": {
+        "value": "1"
+      },
+      "valueType": "NUMBER"
+    },
+    "ch1_jump_button_offset_y": {
+      "defaultValue": {
+        "value": "0"
+      },
+      "valueType": "NUMBER"
+    },
+    "ch1_move_speed": {
+      "defaultValue": {
+        "value": "1.5"
+      },
+      "valueType": "NUMBER"
+    },
+    "ch1_acceleration": {
+      "defaultValue": {
+        "value": "18"
+      },
+      "valueType": "NUMBER"
+    },
+    "ch1_right_button_scale": {
+      "defaultValue": {
+        "value": "1"
+      },
+      "valueType": "NUMBER"
+    },
+    "ch1_left_button_offset_x": {
+      "defaultValue": {
+        "value": "0"
+      },
+      "valueType": "NUMBER"
+    },
+    "ch1_left_button_offset_y": {
+      "defaultValue": {
+        "value": "0"
+      },
+      "valueType": "NUMBER"
+    },
+    "ch1_left_button_scale": {
+      "defaultValue": {
+        "value": "1"
+      },
+      "valueType": "NUMBER"
+    },
+    "ch1_allow_double_jump": {
+      "defaultValue": {
+        "value": "false"
+      },
+      "valueType": "BOOLEAN"
+    },
+    "ch1_allow_wall_jump": {
+      "defaultValue": {
+        "value": "false"
+      },
+      "valueType": "BOOLEAN"
+    },
+    "ch1_gravity_scale": {
+      "defaultValue": {
+        "value": "2.2"
+      },
+      "valueType": "NUMBER"
+    },
+    "ch1_max_fall_speed": {
+      "defaultValue": {
+        "value": "7"
+      },
+      "valueType": "NUMBER"
+    },
+    "ch1_jump_buffer_seconds": {
+      "defaultValue": {
+        "value": "0.12"
+      },
+      "valueType": "NUMBER"
+    },
+    "ch1_coyote_time_seconds": {
+      "defaultValue": {
+        "value": "0.1"
+      },
+      "valueType": "NUMBER"
+    },
+    "ch1_jump_cut_multiplier": {
+      "defaultValue": {
+        "value": "0.5"
+      },
+      "valueType": "NUMBER"
+    },
+    "ch1_wall_jump_push_speed": {
+      "defaultValue": {
+        "value": "2.2"
+      },
+      "valueType": "NUMBER"
+    },
+    "ch1_wall_jump_lock_seconds": {
+      "defaultValue": {
+        "value": "0.16"
+      },
+      "valueType": "NUMBER"
+    },
+    "ch1_wall_slide_speed": {
+      "defaultValue": {
+        "value": "0.9"
+      },
+      "valueType": "NUMBER"
+    },
+    "ch1_wall_slide_gravity_scale": {
+      "defaultValue": {
+        "value": "0"
+      },
+      "valueType": "NUMBER"
+    },
+    "ch1_auto_run": {
+      "defaultValue": {
+        "value": "false"
+      },
+      "valueType": "BOOLEAN"
+    }
+  },
+  "version": {
+    "description": "Chapter 1 shared movement, gravity and jump switches; retain existing tuning"
+  },
+  "conditions": [],
+  "parameterGroups": {}
+}

@@ -227,12 +227,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PixelAdventure.Gameplay.GameplayHazard
   rotationSpeed: -150
-  moveSpeed: 0.5
+  moveSpeed: 0.7
   position:
   - {fileID: 1967246730}
   - {fileID: 407714870}
   canFall: 0
-  canMove: 0
+  canMove: 1
+  pingPong: 1
+  waitForPlayerReady: 0
+  movementDelay: 0
+  movementWarning: {fileID: 0}
 --- !u!58 &91114609
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -1514,6 +1518,16 @@ Tilemap:
       m_TileObjectToInstantiateIndex: 65535
       dummyAlignment: 0
       m_AllTileFlags: 2147483649
+  - first: {x: 24, y: -8, z: 0}
+    second:
+      serializedVersion: 2
+      m_TileIndex: 18
+      m_TileSpriteIndex: 18
+      m_TileMatrixIndex: 0
+      m_TileColorIndex: 0
+      m_TileObjectToInstantiateIndex: 65535
+      dummyAlignment: 0
+      m_AllTileFlags: 2147483649
   - first: {x: 5, y: -7, z: 0}
     second:
       serializedVersion: 2
@@ -1772,6 +1786,8 @@ Tilemap:
     m_Data: {fileID: 5352780407372032607, guid: 079c5f0444b935447b3016a25339a4e2, type: 2}
   - m_RefCount: 2
     m_Data: {fileID: -8870044473820601239, guid: 079c5f0444b935447b3016a25339a4e2, type: 2}
+  - m_RefCount: 1
+    m_Data: {fileID: 7665540348709482354, guid: 079c5f0444b935447b3016a25339a4e2, type: 2}
   m_TileSpriteArray:
   - m_RefCount: 2
     m_Data: {fileID: -4533138595082870998, guid: fc584d329b77b9545b9c9c8bb829e553, type: 3}
@@ -1809,8 +1825,10 @@ Tilemap:
     m_Data: {fileID: 965125185638226396, guid: fc584d329b77b9545b9c9c8bb829e553, type: 3}
   - m_RefCount: 2
     m_Data: {fileID: 3631698497521491291, guid: fc584d329b77b9545b9c9c8bb829e553, type: 3}
+  - m_RefCount: 1
+    m_Data: {fileID: -4506956802181919417, guid: fc584d329b77b9545b9c9c8bb829e553, type: 3}
   m_TileMatrixArray:
-  - m_RefCount: 94
+  - m_RefCount: 95
     m_Data:
       e00: 1
       e01: 0
@@ -1829,13 +1847,13 @@ Tilemap:
       e32: 0
       e33: 1
   m_TileColorArray:
-  - m_RefCount: 94
+  - m_RefCount: 95
     m_Data: {r: 1, g: 1, b: 1, a: 1}
   m_TileObjectToInstantiateArray: []
   m_AnimationFrameRate: 1
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_Origin: {x: -1, y: -15, z: 0}
-  m_Size: {x: 25, y: 10, z: 1}
+  m_Size: {x: 26, y: 10, z: 1}
   m_TileAnchor: {x: 0.5, y: 0.5, z: 0}
   m_TileOrientation: 0
   m_TileOrientationMatrix:
@@ -2933,6 +2951,10 @@ MonoBehaviour:
   position: []
   canFall: 0
   canMove: 0
+  pingPong: 0
+  waitForPlayerReady: 0
+  movementDelay: 0
+  movementWarning: {fileID: 0}
 --- !u!58 &578657019
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -3079,6 +3101,10 @@ MonoBehaviour:
   position: []
   canFall: 0
   canMove: 0
+  pingPong: 0
+  waitForPlayerReady: 0
+  movementDelay: 0
+  movementWarning: {fileID: 0}
 --- !u!58 &632994038
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -3144,7 +3170,7 @@ Transform:
   m_GameObject: {fileID: 657750842}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 1.44, y: -0.65, z: 0}
+  m_LocalPosition: {x: 1.101, y: -0.893, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3327,7 +3353,7 @@ Transform:
   m_GameObject: {fileID: 678868647}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 3.75, y: -1.59, z: 0}
+  m_LocalPosition: {x: 4.023, y: -1.708, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -4816,10 +4842,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 2816227991240111412, guid: f5da35329a096ab469d5dc32fa9dc7b8, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: 256
-      objectReference: {fileID: 0}
     - target: {fileID: 4214275346753976880, guid: f5da35329a096ab469d5dc32fa9dc7b8, type: 3}
       propertyPath: m_Name
       value: GameplayUI
@@ -6067,6 +6089,10 @@ MonoBehaviour:
   - {fileID: 451302593}
   canFall: 0
   canMove: 0
+  pingPong: 0
+  waitForPlayerReady: 0
+  movementDelay: 0
+  movementWarning: {fileID: 0}
 --- !u!58 &1494432013
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -6115,8 +6141,8 @@ GameObject:
   - component: {fileID: 1602449848}
   - component: {fileID: 1602449852}
   - component: {fileID: 1602449851}
-  - component: {fileID: 1602449850}
   - component: {fileID: 1602449849}
+  - component: {fileID: 1602449853}
   m_Layer: 0
   m_Name: Virtual Guy
   m_TagString: Untagged
@@ -6133,7 +6159,7 @@ Transform:
   m_GameObject: {fileID: 1602449846}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 3.76, y: -1.7, z: 0}
+  m_LocalPosition: {x: 0.385, y: -0.646, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -6215,27 +6241,16 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 101a5bed80783c344a1da4c98fdc0c0f, type: 2}
   - {fileID: 11400000, guid: 28a34e30d42450e4999a532ca93113da, type: 2}
   - {fileID: 11400000, guid: 0487fd07cbe8b754a8b18800e268e959, type: 2}
+  movementSettings: {fileID: 11400000, guid: 66dfef03fc1940bdabc7b83d60749893, type: 2}
   moveSpeed: 1.5
-  jumpSpeed: 5.2
+  jumpSpeed: 6
   acceleration: 18
   deathY: -3.3300002
-  allowDoubleJump: 1
+  allowDoubleJump: 0
   allowWallJump: 1
---- !u!114 &1602449850
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1602449846}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f5794026b60ef72488ae53341c52564a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PixelAdventure.Gameplay.SpriteAnimation
-  frames: []
-  frameRate: 12
-  loop: 1
+  autoRun: 0
+  groundedAnimationGrace: 0.08
+  hurtSound: Hurt
 --- !u!70 &1602449851
 CapsuleCollider2D:
   m_ObjectHideFlags: 0
@@ -6300,6 +6315,28 @@ Rigidbody2D:
   m_SleepingMode: 1
   m_CollisionDetection: 1
   m_Constraints: 4
+--- !u!95 &1602449853
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1602449846}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: a1769af074c10e145aa3e61af9137179, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &1627070820
 GameObject:
   m_ObjectHideFlags: 0
@@ -8651,6 +8688,19 @@ Tilemap:
     e31: 0
     e32: 0
     e33: 1
+--- !u!1001 &1837000000
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications: []
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: c99e7571a72249c892568da2925bc625, type: 3}
 --- !u!1 &1865817791
 GameObject:
   m_ObjectHideFlags: 0
@@ -9707,6 +9757,10 @@ MonoBehaviour:
   player: {fileID: 1602449849}
   run: {fileID: 1011127834}
   totalFruit: 10
+  finishAtExit: 0
+  pickupSound: FruitPickup
+  doublePickupSound: FruitPickupDouble
+  pickupSoundWindow: 0.04
 --- !u!4 &2084985312
 Transform:
   m_ObjectHideFlags: 0
@@ -9933,7 +9987,7 @@ Transform:
   m_GameObject: {fileID: 2101587054}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 3.96, y: -1.97, z: 0}
+  m_LocalPosition: {x: 4.012, y: -1.97, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -10192,3 +10246,4 @@ SceneRoots:
   - {fileID: 1627070821}
   - {fileID: 2084985312}
   - {fileID: 1011127833}
+  - {fileID: 1837000000}

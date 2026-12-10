@@ -13,6 +13,16 @@ MonoBehaviour:
   m_Name: Pink Man
   m_EditorClassIdentifier: Assembly-CSharp::PixelAdventure.Gameplay.CharacterAnimations
   characterId: pink-man
+  animatorController: {fileID: 9100000, guid: 98d5aaa7d1ce94a4191c3d6a7d95ea9b, type: 2}
+  idleClip: {fileID: 7400000, guid: 0e90cb449082e374ab70e1300522a158, type: 2}
+  runClip: {fileID: 7400000, guid: 3f6b226d6df35d94d95cfb58495582db, type: 2}
+  jumpClip: {fileID: 7400000, guid: 239aa238f3b118e4c8b142b5d1fed0f6, type: 2}
+  fallClip: {fileID: 7400000, guid: b1366beaed810f64fae0a0a96ced78ee, type: 2}
+  doubleJumpClip: {fileID: 7400000, guid: 87ddac7800e4af741b37061f1f06242c, type: 2}
+  wallJumpClip: {fileID: 7400000, guid: 4fccf52ea7023f346b17d22fa5f59e58, type: 2}
+  hitClip: {fileID: 7400000, guid: 18e1190c6498753438bf88538ccce42f, type: 2}
+  appearingClip: {fileID: 7400000, guid: f481fc7709fff0246a6cd751b13d0f08, type: 2}
+  disappearingClip: {fileID: 7400000, guid: 0ed0d35a600c350448b52aac091596bd, type: 2}
   idle:
   - {fileID: -6367560908665664636, guid: d348dff3819df794186a80cb95777629, type: 3}
   - {fileID: -6056987297122131021, guid: d348dff3819df794186a80cb95777629, type: 3}

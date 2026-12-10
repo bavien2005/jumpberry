@@ -195,6 +195,10 @@ PrefabInstance:
       propertyPath: m_FontData.m_MaxSize
       value: 63
       objectReference: {fileID: 0}
+    - target: {fileID: 976632733346081693, guid: fc894c0e116daa244ad4fa56a3257c8b, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 1205288594115686558, guid: fc894c0e116daa244ad4fa56a3257c8b, type: 3}
       propertyPath: m_FontData.m_MaxSize
       value: 63
@@ -392,8 +396,22 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: fc894c0e116daa244ad4fa56a3257c8b, type: 3}
+--- !u!1001 &1837000000
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications: []
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: c99e7571a72249c892568da2925bc625, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
   m_Roots:
   - {fileID: 8481436429759812177}
+  - {fileID: 1837000000}

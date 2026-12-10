@@ -65,6 +65,8 @@ namespace PixelAdventure.Editor
                     levelScenes[1] = "Level 02 - Gray";
                     levelScenes[2] = "Level 03 - Green";
                     levelScenes[3] = "Level 04 - Pink";
+                    levelScenes[4] = "Level 05 - Blue";
+                    levelScenes[5] = "Level 06 - Purple";
                 }
 
                 controller.chapters[index] = new HomeMenuController.Chapter
@@ -78,6 +80,7 @@ namespace PixelAdventure.Editor
             }
 
             controller.chapterMap = BuildChapterMap(design, controller);
+            ConfigureChapter2Card(controller);
         }
 
         private static ChapterMapView BuildChapterMap(Transform design, HomeMenuController controller)
@@ -87,6 +90,7 @@ namespace PixelAdventure.Editor
             Image("Chapter Landscape", page, new Rect(0, 0, 1672, 941),
                 AssetDatabase.LoadAssetAtPath<Sprite>(ChapterMapBackplatePath));
             view.backButton = ArtworkButton("Back to Home", page, new Rect(68, 67, 124, 126), chapterArt["Back"]);
+            TrimMapBackButton(view.backButton);
             UnityEventTools.AddPersistentListener(view.backButton.onClick, controller.CloseChapter);
 
             Image titleBoard = Image("Chapter Title Board", page, new Rect(518, 49, 638, 142), chapterArt["Title"]);

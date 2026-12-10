@@ -13,6 +13,16 @@ MonoBehaviour:
   m_Name: Virtual Guy
   m_EditorClassIdentifier: Assembly-CSharp::PixelAdventure.Gameplay.CharacterAnimations
   characterId: virtual-guy
+  animatorController: {fileID: 9100000, guid: 230298c0371cae74d943485eddc9eaf6, type: 2}
+  idleClip: {fileID: 7400000, guid: a3012ff211302b94b91ede32d14cf87f, type: 2}
+  runClip: {fileID: 7400000, guid: 12afbeefef0abe14592eba7c32fd55ff, type: 2}
+  jumpClip: {fileID: 7400000, guid: 0189b58e440e52e44aa299a6df712dee, type: 2}
+  fallClip: {fileID: 7400000, guid: 75cc3e1116f119f47ae4e036e72325eb, type: 2}
+  doubleJumpClip: {fileID: 7400000, guid: 0efcfcf1164365b41992c6d604b33ce1, type: 2}
+  wallJumpClip: {fileID: 7400000, guid: 7dfa24b51edefd440a1e4684a840cd46, type: 2}
+  hitClip: {fileID: 7400000, guid: ebb1ffdda346b8144943b9f2fc7e0f14, type: 2}
+  appearingClip: {fileID: 7400000, guid: f481fc7709fff0246a6cd751b13d0f08, type: 2}
+  disappearingClip: {fileID: 7400000, guid: 0ed0d35a600c350448b52aac091596bd, type: 2}
   idle:
   - {fileID: -6367560908665664636, guid: 40de9a8703e2e5a47882b0b86451c741, type: 3}
   - {fileID: -6056987297122131021, guid: 40de9a8703e2e5a47882b0b86451c741, type: 3}

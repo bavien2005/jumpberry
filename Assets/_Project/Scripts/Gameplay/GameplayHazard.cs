@@ -1,4 +1,5 @@
 using UnityEngine;
+using PixelAdventure.Monetization;
 using static UnityEngine.GraphicsBuffer;
 
 namespace PixelAdventure.Gameplay
@@ -13,10 +14,21 @@ namespace PixelAdventure.Gameplay
         Vector3[] pos ;
         Vector3 target;
         [SerializeField]  private bool canMove = false;
+        [SerializeField] private bool pingPong = false;
+
+        [Header("Movement warning")]
+        [SerializeField] private bool waitForPlayerReady;
+        [SerializeField, Min(0)] private float movementDelay;
+        [SerializeField] private GameObject movementWarning;
+        private PlayerController levelPlayer;
+        private float movementElapsed;
+        private bool movementStarted;
 
         private int currentIndex = 0;
+        private int moveDirection = 1;
         private void Awake()
         {
+            if (movementWarning != null) movementWarning.SetActive(false);
             if (position != null && position.Length > 0)
             {
                 pos = new Vector3[position.Length];
@@ -29,7 +41,7 @@ namespace PixelAdventure.Gameplay
         }
         private void Update()
         {
-            Moving();
+            if (CanAdvanceMovement()) Moving();
             if (rotationSpeed != 0)
                 transform.Rotate(0, 0, rotationSpeed * Time.deltaTime);
         }
@@ -38,7 +50,28 @@ namespace PixelAdventure.Gameplay
         {
             PlayerController player = other.GetComponentInParent<PlayerController>();
             if (player != null)
-                player.Die();
+                player.DieFrom(JumpberryRunTelemetry.HazardId(transform));
+        }
+
+        private void OnTriggerStay2D(Collider2D other) => OnTriggerEnter2D(other);
+
+        private bool CanAdvanceMovement()
+        {
+            if ((!canFall && !canMove) || pos == null || pos.Length == 0) return false;
+            if (waitForPlayerReady)
+            {
+                if (levelPlayer == null) levelPlayer = FindFirstObjectByType<PlayerController>();
+                if (levelPlayer == null || !levelPlayer.IsReady) return false;
+            }
+            if (!movementStarted)
+            {
+                movementElapsed += Time.deltaTime;
+                bool waiting = movementElapsed < movementDelay;
+                if (movementWarning != null) movementWarning.SetActive(waiting);
+                if (waiting) return false;
+                movementStarted = true;
+            }
+            return true;
         }
 
         private void Moving()
@@ -64,7 +97,13 @@ namespace PixelAdventure.Gameplay
 
                 if (transform.position == target)
                 {
-                    currentIndex++;
+                    if (pingPong && pos.Length > 1)
+                    {
+                        if (currentIndex == pos.Length - 1) moveDirection = -1;
+                        else if (currentIndex == 0) moveDirection = 1;
+                        currentIndex += moveDirection;
+                    }
+                    else currentIndex++;
 
                     if (currentIndex < pos.Length)
                     {
@@ -76,6 +115,11 @@ namespace PixelAdventure.Gameplay
 
         public void SetCanFall(bool value)
         {
+            if (value && !canFall)
+            {
+                movementElapsed = 0;
+                movementStarted = false;
+            }
             this.canFall = value;
         }
     }

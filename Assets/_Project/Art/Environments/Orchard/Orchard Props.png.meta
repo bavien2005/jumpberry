@@ -1,0 +1,588 @@
+fileFormatVersion: 2
+guid: b529f9a8fab7e7745823c9cb4af14c5f
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -2960508117795934740
+    second: Orchard Props_0
+  - first:
+      213: -5733335992288687807
+    second: Orchard Props_1
+  - first:
+      213: -6096842456640121051
+    second: Orchard Props_2
+  - first:
+      213: -7320315832399004276
+    second: Orchard Props_3
+  - first:
+      213: -2851558801706454576
+    second: Orchard Props_4
+  - first:
+      213: 5240984157663823640
+    second: Orchard Props_5
+  - first:
+      213: 4326491985956165432
+    second: Orchard Props_6
+  - first:
+      213: 6659525153965480368
+    second: Orchard Props_7
+  - first:
+      213: 1347677688757529547
+    second: Orchard Props_8
+  - first:
+      213: 8022618511628129752
+    second: Orchard Props_9
+  - first:
+      213: -617090809952548488
+    second: Orchard Props_10
+  - first:
+      213: 1043375589044547451
+    second: Orchard Props_11
+  - first:
+      213: -4557388878633858767
+    second: Orchard Props_12
+  - first:
+      213: -4910654555442106682
+    second: Orchard Props_13
+  - first:
+      213: -1023745724905832415
+    second: Orchard Props_14
+  - first:
+      213: -1401699338254547608
+    second: Orchard Props_15
+  - first:
+      213: -233204385589129195
+    second: Orchard Props_16
+  - first:
+      213: 1729662809179096942
+    second: Orchard Props_17
+  - first:
+      213: 846136795575465012
+    second: Orchard Props_18
+  - first:
+      213: 1994756816063740705
+    second: Orchard Props_19
+  - first:
+      213: 2645529387473028469
+    second: Orchard Props_20
+  - first:
+      213: -1963192638917426895
+    second: Orchard Props_21
+  - first:
+      213: 6980560291220158203
+    second: Orchard Props_22
+  - first:
+      213: 4996314490684104688
+    second: Orchard Props_23
+  - first:
+      213: 6980038023968474997
+    second: Orchard Props_24
+  - first:
+      213: -1827877523627806125
+    second: Orchard Props_25
+  - first:
+      213: -6213347676349658425
+    second: Orchard Props_26
+  - first:
+      213: -5601209789586187758
+    second: Orchard Props_27
+  - first:
+      213: 1021807854144702201
+    second: Orchard Props_28
+  - first:
+      213: 80913791574660676
+    second: Orchard Props_29
+  - first:
+      213: -676823395977606521
+    second: Orchard Props_30
+  - first:
+      213: 8430828210590125434
+    second: Orchard Props_31
+  - first:
+      213: 8722693951838695978
+    second: Orchard Props_32
+  - first:
+      213: -2525674796118903034
+    second: Orchard Props_33
+  - first:
+      213: 4426390229089497914
+    second: Orchard Props_34
+  - first:
+      213: -4628940420293543028
+    second: Orchard Props_35
+  - first:
+      213: 4799103654955153245
+    second: Orchard Props_36
+  - first:
+      213: 7270240139424781297
+    second: Orchard Props_37
+  - first:
+      213: -1940928408684792381
+    second: Orchard Props_38
+  - first:
+      213: -1843328747739692163
+    second: Orchard Props_39
+  - first:
+      213: -3084057133120482623
+    second: Orchard Props_40
+  - first:
+      213: 8285272588398146391
+    second: Orchard Props_41
+  - first:
+      213: -5137255961729578913
+    second: Orchard Props_42
+  - first:
+      213: 2524830013025776535
+    second: Orchard Props_43
+  - first:
+      213: 785805711765345334
+    second: Orchard Props_44
+  - first:
+      213: -5842288032171688075
+    second: Orchard Props_45
+  - first:
+      213: 722357291612355065
+    second: Orchard Props_46
+  - first:
+      213: 2699173523383442422
+    second: Orchard Props_47
+  - first:
+      213: 6321534627380244151
+    second: Orchard Props_48
+  - first:
+      213: -2362101871687265607
+    second: Orchard Props_49
+  - first:
+      213: -2195870876691404943
+    second: Orchard Props_50
+  - first:
+      213: 8135672657248515532
+    second: Orchard Props_51
+  - first:
+      213: 1109986802609291033
+    second: Orchard Props_52
+  - first:
+      213: 6025015595968133530
+    second: Orchard Props_53
+  - first:
+      213: -8292686507415530812
+    second: Orchard Props_54
+  - first:
+      213: 3648165813576823043
+    second: Orchard Props_55
+  - first:
+      213: -2926282549122759023
+    second: Orchard Props_56
+  - first:
+      213: -2672671611096305379
+    second: Orchard Props_57
+  - first:
+      213: 2392094674876842456
+    second: Orchard Props_58
+  - first:
+      213: 2698191794392770084
+    second: Orchard Props_59
+  - first:
+      213: 2082733468758139273
+    second: Orchard Props_60
+  - first:
+      213: -7676248273950808095
+    second: Orchard Props_61
+  - first:
+      213: 1582425854421865260
+    second: Orchard Props_62
+  - first:
+      213: -4632731159188464654
+    second: Orchard Props_63
+  - first:
+      213: 3332594626994482274
+    second: Orchard Props_64
+  - first:
+      213: 3069850595917207975
+    second: Orchard Props_65
+  - first:
+      213: 2631330757527857506
+    second: Orchard Props_66
+  - first:
+      213: -7166198917007343094
+    second: Orchard Props_67
+  - first:
+      213: 1745708036006413213
+    second: Orchard Props_68
+  - first:
+      213: -2144565977537782816
+    second: Orchard Props_69
+  - first:
+      213: 45257702644707155
+    second: Orchard Props_70
+  - first:
+      213: 1690335210417852224
+    second: Orchard Props_71
+  - first:
+      213: -2879264895586634409
+    second: Orchard Props_72
+  - first:
+      213: -5776710114079271734
+    second: Orchard Props_73
+  - first:
+      213: -8929828607374920679
+    second: Orchard Props_74
+  - first:
+      213: -6809518959788971160
+    second: Orchard Props_75
+  - first:
+      213: 8618064299531114208
+    second: Orchard Props_76
+  - first:
+      213: 9121159692280729424
+    second: Orchard Props_77
+  - first:
+      213: 3059170031186769294
+    second: Orchard Props_78
+  - first:
+      213: -9051950131711263085
+    second: Orchard Props_79
+  - first:
+      213: 4621334505042662851
+    second: Orchard Props_80
+  - first:
+      213: -13893902467250859
+    second: Orchard Props_81
+  - first:
+      213: -4615246785835509797
+    second: Orchard Props_82
+  - first:
+      213: 6560702087253479722
+    second: Orchard Props_83
+  - first:
+      213: 8326563170392915926
+    second: Orchard Props_84
+  - first:
+      213: 1090990918848221957
+    second: Orchard Props_85
+  - first:
+      213: -5542047139317170566
+    second: Orchard Props_86
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 1
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 256
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: TreeA
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 424
+        width: 426
+        height: 431
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6f0dce7738ae3a642a4d304d98fab6f8
+      internalID: -2126143562
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: TreeB
+      rect:
+        serializedVersion: 2
+        x: 462
+        y: 422
+        width: 400
+        height: 454
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 31886fe457e22c84a9d49367da893b5d
+      internalID: 440377645
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Windmill
+      rect:
+        serializedVersion: 2
+        x: 903
+        y: 416
+        width: 391
+        height: 447
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c5a075e012c856d4590a06391e45c4f7
+      internalID: -434446355
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Bush
+      rect:
+        serializedVersion: 2
+        x: 1354
+        y: 416
+        width: 401
+        height: 242
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 76bef801d582d0b4689ac9105c0664bd
+      internalID: -1828971059
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fence
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 75
+        width: 391
+        height: 208
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: abea0ecaa5102aa45b57cea1cab550f8
+      internalID: -1582536011
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Flowers
+      rect:
+        serializedVersion: 2
+        x: 532
+        y: 74
+        width: 266
+        height: 185
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a40ec8fcd5e101040be2bac9f3a62361
+      internalID: -733616008
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Sign
+      rect:
+        serializedVersion: 2
+        x: 956
+        y: 41
+        width: 291
+        height: 269
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b58d115958baa0649bfb66c63cf6ec0e
+      internalID: 1742441260
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: FinishArch
+      rect:
+        serializedVersion: 2
+        x: 1333
+        y: 50
+        width: 432
+        height: 296
+      alignment: 9
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 41f05f487ddba1b46a8815a1f46d090f
+      internalID: -579363694
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 49f3fe7dd7f8b8540be565b3634ab5ad
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Bush: -1828971059
+      Fence: -1582536011
+      FinishArch: -579363694
+      Flowers: -733616008
+      Sign: 1742441260
+      TreeA: -2126143562
+      TreeB: 440377645
+      Windmill: -434446355
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

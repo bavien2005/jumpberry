@@ -22,8 +22,7 @@ namespace PixelAdventure.Editor
             SetArtworkRegions(landscape, ChapterMapBackplatePath, new[] { 0, 1672 });
             Image title = controller.chapterMap.transform.Find("Chapter Title Board").GetComponent<Image>();
             SetArtworkRegions(title, ArtPath + "/ChapterMapReference.png", new[] { 0, 638 });
-            Image back = controller.chapterMap.backButton.transform.Find("Artwork").GetComponent<Image>();
-            SetArtworkRegions(back, ArtPath + "/ChapterMapReference.png", new[] { 0, 124 });
+            TrimMapBackButton(controller.chapterMap.backButton);
 
             Transform existingGround = layout.transform.Find("Full Width Ground");
             Image ground = existingGround != null ? existingGround.GetComponent<Image>()

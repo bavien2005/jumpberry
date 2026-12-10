@@ -1,0 +1,32 @@
+Jumpberry Chapter 2 expansion artwork
+
+Workshop and Windmill Props.png is a production sprite atlas generated for the new scenes.
+It is sliced into twelve named sprites by RunnerLevelBuilder.ExpansionPolish.cs:
+Window, Vat, Frame, Press, Conveyor, Claw, Jar, Pipe, Lantern, Cog, Branch, Plank.
+The generated art is saved in this project; no image service is used by the running game.
+Built-in image generation was used, followed by a background-removal edit to ensure real alpha.
+
+Generation prompt:
+Production sprite atlas for Jumpberry, a crisp 16-bit side view pixel platform game.
+Transparent background, 4 columns by 3 rows of equal cells, exactly twelve isolated props:
+arched night factory window; copper strawberry jam vat; cream U-shaped press frame with
+transparent opening; separate horizontal press piston head with black/yellow underside;
+horizontal conveyor belt and rollers; open overhead claw; empty transparent glass jam jar;
+L-shaped copper pipe; brass lantern; brass cog; leafy strawberry branch; cracked bridge plank.
+Pixel Adventure-like chunky square pixels, dark plum outlines, warm copper, cream and amber,
+berry red accents. Strict side/front view. No text, UI, labels or cell lines.
+
+Final background-removal edit prompt:
+Remove the entire pale white/grey background from this game sprite atlas, making it genuinely
+fully TRANSPARENT with alpha 0 everywhere outside the twelve sprite silhouettes, including
+the central empty opening inside the press frame, between claw pincers and spokes, between
+sprites, cell margins and outer borders. Keep the exact 4 columns by 3 rows arrangement, same
+dimensions and same 12 designs, colors, outlines and crisp pixels. This is a background removal
+edit only. All white backdrop haze must disappear completely, not just become partially
+translucent. The glass jar's center should also be mostly transparent so a character behind it
+remains visible. Preserve moon and highlights that are actually part of sprite artwork.
+Do not add any objects, labels, checkerboard pattern or shadows outside the sprite silhouettes.
+
+Golden sky.png and Factory bricks.png are small native pixel textures authored by the
+Unity Editor builder. Scene GameObjects, triggers, sprites, markers and colliders remain
+serialized and editable outside Play Mode.

@@ -49,7 +49,6 @@ namespace PixelAdventure.Audio
         {
             if (Instance != null && Instance != this)
             {
-                Debug.LogError("Only one active AudioManager is allowed in a scene.", this);
                 enabled = false;
                 return;
             }

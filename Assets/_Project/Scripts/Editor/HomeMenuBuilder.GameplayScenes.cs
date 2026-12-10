@@ -48,6 +48,7 @@ namespace PixelAdventure.Editor
                 set.hit = GameplayFrames(character + "Hit (32x32).png");
                 set.appearing = appearing;
                 set.disappearing = disappearing;
+                PlayerAnimationSetup.EnsureCharacterAssets(set);
                 EditorUtility.SetDirty(set);
                 sets[index] = set;
             }
@@ -94,6 +95,7 @@ namespace PixelAdventure.Editor
                 actor.transform.position = new Vector3(start.x, floor.point.y + 0.15f, actor.transform.position.z);
             capsule.enabled = true;
             PlayerController player = Component<PlayerController>(actor.gameObject);
+            PlayerAnimationSetup.ConfigurePlayer(player, sets[0]);
             Camera camera = roots.SelectMany(root => root.GetComponentsInChildren<Camera>()).First();
             player.Configure(sets, camera.transform.position.y - camera.orthographicSize - 0.7f);
             actor.sortingOrder = 12;

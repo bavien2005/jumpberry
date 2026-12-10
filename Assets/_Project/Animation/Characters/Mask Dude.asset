@@ -13,6 +13,16 @@ MonoBehaviour:
   m_Name: Mask Dude
   m_EditorClassIdentifier: Assembly-CSharp::PixelAdventure.Gameplay.CharacterAnimations
   characterId: mask-dude
+  animatorController: {fileID: 9100000, guid: a1769af074c10e145aa3e61af9137179, type: 2}
+  idleClip: {fileID: 7400000, guid: 7b5e23179030ecf42aad135c18bc8fce, type: 2}
+  runClip: {fileID: 7400000, guid: bb9cd54724e5efd419d082af1c528a76, type: 2}
+  jumpClip: {fileID: 7400000, guid: 0ef10cb861c1b794989a289616eae5f7, type: 2}
+  fallClip: {fileID: 7400000, guid: 8fad369b1f45df14e88486e14612bdad, type: 2}
+  doubleJumpClip: {fileID: 7400000, guid: 4f45a19b2800ec44793a0490683ef6ec, type: 2}
+  wallJumpClip: {fileID: 7400000, guid: e2b823763e1db384a980f17bc1d1a8fb, type: 2}
+  hitClip: {fileID: 7400000, guid: 32036f7db5211c146b2c2ef3a1d70941, type: 2}
+  appearingClip: {fileID: 7400000, guid: f481fc7709fff0246a6cd751b13d0f08, type: 2}
+  disappearingClip: {fileID: 7400000, guid: 0ed0d35a600c350448b52aac091596bd, type: 2}
   idle:
   - {fileID: -6367560908665664636, guid: 3750f45c844123341b9a777a96cb1eca, type: 3}
   - {fileID: -6056987297122131021, guid: 3750f45c844123341b9a777a96cb1eca, type: 3}

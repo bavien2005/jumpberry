@@ -96,7 +96,10 @@ namespace PixelAdventure.Editor
                 ImportGameplayArt();
             GameObject existing = AssetDatabase.LoadAssetAtPath<GameObject>(ChapterRunPrefabPath);
             if (existing != null)
+            {
+                UpgradeGameplayResults();
                 return existing.GetComponent<ChapterRun>();
+            }
             GameObject root = new GameObject("Gameplay UI");
             ChapterRun run = root.GetComponent<ChapterRun>();
             if (run == null)
@@ -181,6 +184,7 @@ namespace PixelAdventure.Editor
                 controls.gameObject.SetActive(true);
                 resultShade.gameObject.SetActive(false);
                 GameObject saved = PrefabUtility.SaveAsPrefabAsset(root, ChapterRunPrefabPath);
+                UpgradeGameplayResults();
                 return saved.GetComponent<ChapterRun>();
             }
             finally

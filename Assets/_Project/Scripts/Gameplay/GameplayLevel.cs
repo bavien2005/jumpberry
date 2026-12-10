@@ -2,6 +2,7 @@ using System.Collections;
 using System.Linq;
 using PixelAdventure.Audio;
 using PixelAdventure.UI;
+using PixelAdventure.Monetization;
 using UnityEngine;
 using UnityEngine.Serialization;
 
@@ -13,6 +14,8 @@ namespace PixelAdventure.Gameplay
         [FormerlySerializedAs("runPrefab")]
         [SerializeField] private ChapterRun run;
         [SerializeField] private int totalFruit;
+        [SerializeField] private bool finishAtExit;
+        public bool FinishAtExit => finishAtExit;
         [Header("Pickup Audio")]
         [SerializeField] private string pickupSound = "FruitPickup";
         [SerializeField] private string doublePickupSound = "FruitPickupDouble";
@@ -23,6 +26,8 @@ namespace PixelAdventure.Gameplay
 
         public PlayerController Player => player;
         public int TotalFruit => totalFruit;
+        public JumpberryRunTelemetry Telemetry { get; private set; }
+        public void RestoreCollectedFruit(int count) => CollectedFruit = Mathf.Clamp(count,0,totalFruit);
         public int CollectedFruit { get; private set; }
 
         public void Configure(PlayerController actor, ChapterRun sceneUi, int fruitCount)
@@ -46,6 +51,7 @@ namespace PixelAdventure.Gameplay
                 enabled = false;
                 return;
             }
+            Telemetry = JumpberryRunTelemetry.Attach(this,run);
             run.AttachLevel(this);
             player.DeathFinished += ReportDeath;
             player.ExitFinished += ReportWin;
@@ -59,12 +65,19 @@ namespace PixelAdventure.Gameplay
             if (++pendingPickupSounds == 1)
                 StartCoroutine(PlayPickupAudio());
             run.Hud.SetFruitCount(CollectedFruit, totalFruit);
-            if (CollectedFruit == totalFruit)
+            if (!finishAtExit && CollectedFruit == totalFruit)
             {
                 finished = true;
                 player.ExitLevel();
             }
             return true;
+        }
+
+        public void ReachExit()
+        {
+            if (!finishAtExit || finished || !player.IsReady) return;
+            finished = true;
+            player.ExitLevel();
         }
 
         private IEnumerator PlayPickupAudio()
