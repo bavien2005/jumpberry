@@ -91,9 +91,8 @@ namespace PixelAdventure.Editor
             EnsureReady();
             string serial = ConnectedDevice();
             string[] scenes = EditorBuildSettings.scenes.Where(s => s.enabled).Select(s => s.path).ToArray();
-            if (scenes.Length == 0 || Path.GetFileNameWithoutExtension(scenes[0]) != "Home"
-                || scenes.Any(s => !File.Exists(s)))
-                throw new InvalidOperationException("The enabled build scenes must start with Home.");
+            if (!JumpberryBranding.ValidStartupScenes(scenes))
+                throw new InvalidOperationException("The enabled scenes must start with Startup Intro then Home, or Home before intro setup.");
             string registrationProblem = JumpberryFirebaseSetup.ConfigurationProblem(
                 AssetDatabase.LoadAssetAtPath<PixelAdventure.Services.FirebaseRemoteConfigSettings>(
                     JumpberryFirebaseSetup.SettingsPath));

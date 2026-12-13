@@ -84,14 +84,7 @@ namespace PixelAdventure.Editor
                 }
                 var message=menu.dialogMessage.rectTransform;var size=message.sizeDelta;size.y=Mathf.Min(size.y,170);message.sizeDelta=size;
                 trial.Configure(menu,watch,watch.GetComponentInChildren<Text>(true));watch.gameObject.SetActive(false);
-                var footer=menu.homePage.transform.Find("Privacy Footer") as RectTransform;
-                if(footer==null)footer=Rect("Privacy Footer",menu.homePage.transform,new Rect(1070,875,560,44));
-                var policy=footer.Find("Privacy Policy")?.GetComponent<Button>();
-                if(policy==null){policy=SolidButton("Privacy Policy",footer,new Rect(282,0,270,42),"CHÍNH SÁCH RIÊNG TƯ");StyleResultButton(policy,false,42,false);policy.GetComponentInChildren<Text>(true).fontSize=17;}
-                var choices=footer.Find("Privacy Choices")?.GetComponent<Button>();
-                if(choices==null){choices=SolidButton("Privacy Choices",footer,new Rect(0,0,270,42),"LỰA CHỌN RIÊNG TƯ");StyleResultButton(choices,false,42,false);choices.GetComponentInChildren<Text>(true).fontSize=17;}
-                var privacy=home.GetComponent<JumpberryPrivacyMenu>()??home.AddComponent<JumpberryPrivacyMenu>();
-                privacy.Configure(choices,policy);EditorUtility.SetDirty(trial);EditorUtility.SetDirty(privacy);
+                ConfigureHomeSettings(home);EditorUtility.SetDirty(trial);
                 PrefabUtility.SaveAsPrefabAsset(home,HomeMenuPrefabPath);
             }
             finally{audio=null;PrefabUtility.UnloadPrefabContents(home);}

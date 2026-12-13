@@ -118,8 +118,8 @@ namespace PixelAdventure.Editor
         static void Build()
         {
             string[] scenes = EditorBuildSettings.scenes.Where(s => s.enabled).Select(s => s.path).ToArray();
-            if (scenes.Length == 0 || Path.GetFileNameWithoutExtension(scenes[0]) != "Home" || scenes.Any(s => !File.Exists(s)))
-                throw new InvalidOperationException("Build requires Home first and all enabled scenes present.");
+            if (!JumpberryBranding.ValidStartupScenes(scenes))
+                throw new InvalidOperationException("Build requires Startup Intro then Home (or Home first before intro setup), and all enabled scenes present.");
             ConfigureFirstRelease();
             string directory = "Builds/Android";
             Directory.CreateDirectory(directory);

@@ -1,0 +1,86 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 12916db4634348629dafd9e830c4ab79, type: 3}
+  m_Name: RunawayDoorSounds
+  m_EditorClassIdentifier: Assembly-CSharp::PixelAdventure.Gameplay.RunawayDoorSoundSet
+  sounds:
+  - cue: 0
+    clips:
+    - {fileID: 8300000, guid: fa7415e67d160cb428e7390b18be0c10, type: 3}
+    - {fileID: 8300000, guid: 9b5668bdc565fb348a245548f99f0238, type: 3}
+    volume: 0.22
+    pitchVariation: 0.025
+  - cue: 1
+    clips:
+    - {fileID: 8300000, guid: cf9f0ade4d843e943813032471994986, type: 3}
+    volume: 0.45
+    pitchVariation: 0
+  - cue: 2
+    clips:
+    - {fileID: 8300000, guid: c97bae1d6c9c3a44aaf812269981a834, type: 3}
+    volume: 0.64
+    pitchVariation: 0
+  - cue: 3
+    clips:
+    - {fileID: 8300000, guid: 98f6fea7c19206d4f83d233019ea45a1, type: 3}
+    volume: 0.5
+    pitchVariation: 0
+  - cue: 4
+    clips:
+    - {fileID: 8300000, guid: 4ff18f72b1186ad499a129a8eeb32254, type: 3}
+    volume: 0.8
+    pitchVariation: 0
+  - cue: 5
+    clips:
+    - {fileID: 8300000, guid: f2fe8e785a2c39b43a5ee74dd158e5f2, type: 3}
+    volume: 0.72
+    pitchVariation: 0
+  - cue: 6
+    clips:
+    - {fileID: 8300000, guid: d1fbd0f2b3d5e944c9a1986fbad20913, type: 3}
+    volume: 0.5
+    pitchVariation: 0
+  - cue: 7
+    clips:
+    - {fileID: 8300000, guid: 9756c90b321adb94796796aa9e926913, type: 3}
+    volume: 0.32
+    pitchVariation: 0.025
+  - cue: 8
+    clips:
+    - {fileID: 8300000, guid: b9c1860ee52452940b5fc8b8b6f8e7d5, type: 3}
+    volume: 0.55
+    pitchVariation: 0
+  - cue: 9
+    clips:
+    - {fileID: 8300000, guid: f047cb537fbf61744a84f10b5a18e58c, type: 3}
+    volume: 0.68
+    pitchVariation: 0
+  - cue: 10
+    clips:
+    - {fileID: 8300000, guid: 0f87461be65ab6e4d9061b3fd0160035, type: 3}
+    volume: 0.44
+    pitchVariation: 0
+  - cue: 11
+    clips:
+    - {fileID: 8300000, guid: ef112f072797ab84bb58167795560335, type: 3}
+    volume: 0.52
+    pitchVariation: 0
+  - cue: 12
+    clips:
+    - {fileID: 8300000, guid: 65bc9bb46af2427478c56aa9c03aabb4, type: 3}
+    volume: 0.48
+    pitchVariation: 0
+  - cue: 13
+    clips:
+    - {fileID: 8300000, guid: b97a152b75b924541a1e728e3babf806, type: 3}
+    volume: 0.62
+    pitchVariation: 0

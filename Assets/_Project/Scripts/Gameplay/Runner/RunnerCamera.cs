@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 namespace PixelAdventure.Gameplay
 {
     public sealed class RunnerCamera : MonoBehaviour
@@ -10,7 +10,8 @@ namespace PixelAdventure.Gameplay
         [SerializeField] private float maximumX = 49.5f;
         private void LateUpdate()
         {
-            transform.position = new Vector3(Mathf.Clamp(target.position.x + lookAhead, 
+            if (target == null) return;
+            transform.position = new Vector3(Mathf.Clamp(target.position.x + lookAhead,
                 minimumX, maximumX), cameraY, transform.position.z);
         }
     }

@@ -78,7 +78,8 @@ internal static class JumpberryMonetizationChecks
         {
             var trial=home.GetComponent<JumpberryCharacterTrialOffer>();check(trial!=null,"Home trial component");
             check(new SerializedObject(trial).FindProperty("watchButton").objectReferenceValue!=null,"Home explicit watch button");
-            check(home.GetComponent<JumpberryPrivacyMenu>()!=null,"Home privacy options");
+            check(home.GetComponent<PixelAdventure.UI.HomeSettingsPanel>()!=null,"Home settings panel");
+            check(home.GetComponent<JumpberryPrivacyMenu>()==null,"No ad privacy choices button");
         }
         finally{PrefabUtility.UnloadPrefabContents(home);}
         File.WriteAllText("Logs/Monetization/Verification.result","PASS "+count+" structural/policy/trial-state checks. No Play Mode, SDK ad request or APK/AAB build.\nNative reward callbacks, Android mediation and Firebase event delivery require the USB phone test.");

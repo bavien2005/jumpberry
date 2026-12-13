@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 42af1c672ad644a5b9b6eba7cca1875b, type: 3}
+  m_Name: StartupIntroSettings
+  m_EditorClassIdentifier: Assembly-CSharp::PixelAdventure.UI.StartupIntroSettings
+  artwork: {fileID: 21300000, guid: 427fc091863069244a1ce0cc59691262, type: 3}
+  music: {fileID: 8300000, guid: 03baf2510613d6443b4058e7c0002d81, type: 3}
+  musicGain: 0.9
+  minimumSeconds: 2.3
+  fadeInSeconds: 0.55
+  fadeOutSeconds: 0.35
+  homeScene: Home

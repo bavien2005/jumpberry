@@ -33,6 +33,33 @@ namespace PixelAdventure.Gameplay
         [Header("Audio")]
         [SerializeField] private string hurtSound = "Hurt";
 
+        [Header("Gravity direction")]
+        [SerializeField] private bool gravityInverted;
+        [SerializeField] private float deathUpperY=1000f;
+        private CapsuleCollider2D capsule;
+        private Vector2 normalColliderOffset;
+        private bool normalVisualFlipY;
+        public bool IsGravityInverted=>gravityInverted;
+        public float UpSign=>GravityMotion.UpSign(gravityInverted);
+        public event Action<bool> GravityChanged;
+        public bool SetGravityInverted(bool inverted)
+        {
+            if(body==null||gravityInverted==inverted)return false;
+            gravityInverted=inverted;
+            body.linearVelocity=new Vector2(body.linearVelocity.x,0);
+            grounded=false;lastGrounded=-1000;wallNormal=0;wallLockUntil=0;
+            jumpQueued=false;jumpBufferUntil=-1;specialUntil=0;airJumpAvailable=false;
+            ApplyGravityOrientation();
+            if(active&&animations!=null)SetState(State.Fall,true);
+            GravityChanged?.Invoke(inverted);return true;
+        }
+        private void ApplyGravityOrientation()
+        {
+            body.gravityScale=GravityScale*UpSign;
+            visual.flipY=normalVisualFlipY^gravityInverted;
+            capsule.offset=new Vector2(normalColliderOffset.x,normalColliderOffset.y*UpSign);
+        }
+
         private bool? remoteAutoRun;
         private bool AutoRun => remoteAutoRun ?? (movementSettings != null ? movementSettings.AutoRun : autoRun);
         private bool? remoteAllowDoubleJump;
@@ -134,6 +161,9 @@ namespace PixelAdventure.Gameplay
             normalGravityScale = body.gravityScale;
             body.gravityScale = GravityScale;
             visual = GetComponent<SpriteRenderer>();
+            normalVisualFlipY=visual.flipY;
+            capsule=GetComponent<CapsuleCollider2D>();normalColliderOffset=capsule.offset;
+            ApplyGravityOrientation();
             animationPlayer = GetComponent<Animator>();
             string id = JumpberryTrialCharacter.Resolve(gameObject.scene.name, PlayerPrefs.GetString(HomeMenuController.SelectedCharacterKey, "mask-dude"));
             animations = Array.Find(characters, item => item.characterId == id) ?? characters[0];
@@ -193,10 +223,10 @@ namespace PixelAdventure.Gameplay
             jumpQueued = false;
             if (pressed)
                 jumpBufferUntil = Time.time + JumpBufferSeconds;
-            if (!AutoRun && !held && jumpHeldLastFrame && body.linearVelocity.y > 0)
+            if (!AutoRun && !held && jumpHeldLastFrame && body.linearVelocity.y * UpSign > 0)
                 body.linearVelocity = new Vector2(body.linearVelocity.x, body.linearVelocity.y * JumpCutMultiplier);
             jumpHeldLastFrame = held;
-            if (transform.position.y < deathY) { LastDeathCause="fall"; Die(); }
+            if (transform.position.y < deathY || transform.position.y > deathUpperY) { LastDeathCause="fall"; Die(); }
         }
 
         private void FixedUpdate()
@@ -217,14 +247,14 @@ namespace PixelAdventure.Gameplay
                 visual.flipX = movement < 0;
 
             bool sliding = AllowWallJump && !grounded && wallNormal != 0
-                && movement * wallNormal < 0 && body.linearVelocity.y < 0;
-            body.gravityScale = sliding ? WallSlideGravityScale : GravityScale;
+                && movement * wallNormal < 0 && body.linearVelocity.y * UpSign < 0;
+            body.gravityScale = (sliding ? WallSlideGravityScale : GravityScale) * UpSign;
             if (Time.time >= wallLockUntil)
                 body.linearVelocity = new Vector2(Mathf.MoveTowards(body.linearVelocity.x,
                     movement * MoveSpeed, Acceleration * Time.fixedDeltaTime), body.linearVelocity.y);
             if (sliding)
-                body.linearVelocity = new Vector2(body.linearVelocity.x, Mathf.Max(body.linearVelocity.y, -WallSlideSpeed));
-            body.linearVelocity = new Vector2(body.linearVelocity.x, Mathf.Max(body.linearVelocity.y, -MaxFallSpeed));
+                body.linearVelocity = new Vector2(body.linearVelocity.x, GravityMotion.ClampFall(body.linearVelocity.y, WallSlideSpeed, gravityInverted));
+            body.linearVelocity = new Vector2(body.linearVelocity.x, GravityMotion.ClampFall(body.linearVelocity.y, MaxFallSpeed, gravityInverted));
 
             if (Time.time <= jumpBufferUntil)
                 TryJump();
@@ -239,7 +269,7 @@ namespace PixelAdventure.Gameplay
             for (int index = 0; index < count; index++)
             {
                 Vector2 normal = contacts[index].normal;
-                grounded |= normal.y > 0.65f && body.linearVelocity.y <= 0.1f;
+                grounded |= GravityMotion.IsSupport(normal.y, body.linearVelocity.y, gravityInverted);
                 if (Mathf.Abs(normal.x) > 0.8f)
                     wallNormal = Mathf.Sign(normal.x);
             }
@@ -277,7 +307,7 @@ namespace PixelAdventure.Gameplay
                 return;
 
             jumpBufferUntil = -1;
-            body.linearVelocity = new Vector2(body.linearVelocity.x, JumpSpeed);
+            body.linearVelocity = new Vector2(body.linearVelocity.x, JumpSpeed * UpSign);
             SetState(jumpState, true);
             specialUntil = jumpState == State.Jump ? 0 : Time.time + AnimationDuration;
             Jumped?.Invoke(this);
@@ -293,7 +323,7 @@ namespace PixelAdventure.Gameplay
                 return;
             bool running = Mathf.Abs(body.linearVelocity.x) > 0.05f || Mathf.Abs(movement) > 0.1f;
             SetState(groundAnimation ? (running ? State.Run : State.Idle)
-                : sliding ? State.WallJump : body.linearVelocity.y > 0.05f ? State.Jump : State.Fall);
+                : sliding ? State.WallJump : body.linearVelocity.y * UpSign > 0.05f ? State.Jump : State.Fall);
         }
 
         public void ApplyTrapImpulse(Vector2 velocity, float horizontalLockSeconds)
@@ -303,11 +333,11 @@ namespace PixelAdventure.Gameplay
             grounded = false;
             lastGrounded = -1;
             wallNormal = 0;
-            body.gravityScale = GravityScale;
+            body.gravityScale = GravityScale * UpSign;
             body.linearVelocity = velocity;
             wallLockUntil = Time.time + Mathf.Max(0, horizontalLockSeconds);
             specialUntil = 0;
-            SetState(velocity.y > 0 ? State.Jump : State.Fall, true);
+            SetState(velocity.y * UpSign > 0 ? State.Jump : State.Fall, true);
         }
 
         public void Die()

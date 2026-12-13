@@ -32,6 +32,8 @@ namespace PixelAdventure.Audio
         private bool lookupDirty = true;
         private bool volumeDirty = true;
 
+        public const string MusicVolumeKey = "Jumpberry.Audio.MusicVolume";
+        public const string EffectsVolumeKey = "Jumpberry.Audio.EffectsVolume";
         public static AudioManager Instance { get; private set; }
         public AudioSource MusicSource => musicSource;
         public AudioSource EffectsSource => effectsSource;
@@ -53,6 +55,8 @@ namespace PixelAdventure.Audio
                 return;
             }
             Instance = this;
+            musicVolume = Mathf.Clamp01(PlayerPrefs.GetFloat(MusicVolumeKey, musicVolume));
+            effectsVolume = Mathf.Clamp01(PlayerPrefs.GetFloat(EffectsVolumeKey, effectsVolume));
             RebuildLookup();
             ApplyVolumes();
         }
@@ -130,8 +134,8 @@ namespace PixelAdventure.Audio
         }
 
         public void SetMasterVolume(float value) { masterVolume = Mathf.Clamp01(value); ApplyVolumes(); }
-        public void SetMusicVolume(float value) { musicVolume = Mathf.Clamp01(value); ApplyVolumes(); }
-        public void SetEffectsVolume(float value) { effectsVolume = Mathf.Clamp01(value); ApplyVolumes(); }
+        public void SetMusicVolume(float value) { musicVolume = Mathf.Clamp01(value); PlayerPrefs.SetFloat(MusicVolumeKey, musicVolume); ApplyVolumes(); }
+        public void SetEffectsVolume(float value) { effectsVolume = Mathf.Clamp01(value); PlayerPrefs.SetFloat(EffectsVolumeKey, effectsVolume); ApplyVolumes(); }
 
         private void ApplyVolumes()
         {

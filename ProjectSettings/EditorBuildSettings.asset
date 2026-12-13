@@ -6,6 +6,9 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/_Project/Scenes/Startup Intro.unity
+    guid: 616e3d521b4b74f45bbc28761e63749b
+  - enabled: 1
     path: Assets/_Project/Scenes/Home.unity
     guid: ec09cadf8676d1a439e5eefb96c1da17
   - enabled: 1
@@ -44,6 +47,25 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_Project/Scenes/Levels/Chapter02/Level 06 - Last Laugh.unity
     guid: 278acbf5f01f09c44998518d4ffdd06f
+  - enabled: 1
+    path: Assets/_Project/Scenes/Levels/Chapter03/Level 01 - Outsmart the Saboteur.unity
+    guid: 573343c05ee3fe64d8c72da4e9f86b9e
+  - enabled: 1
+    path: Assets/_Project/Scenes/Levels/Chapter03/Level 02 - Catch That Exit.unity
+    guid: 2425aaf5ace40af48951fa0b71047638
+  - enabled: 1
+    path: Assets/_Project/Scenes/Levels/Chapter03/Level 03 - Bad Company.unity
+    guid: f3713ac277b6b8148b17950fa307acb4
+  - enabled: 1
+    path: Assets/_Project/Scenes/Levels/Chapter03/Level 04 - Ceiling Ambush.unity
+    guid: 287c4144a58c9d94583a31a5f6299b96
+  - enabled: 1
+    path: Assets/_Project/Scenes/Levels/Chapter03/Level 05 - No Easy Way Home.unity
+    guid: a876de6decad1b94697c5843ad4c8558
+  - enabled: 1
+    path: Assets/_Project/Scenes/Levels/Chapter03/Level 06 - The Orchard Strikes
+      Back.unity
+    guid: 69dd34df667e2204fa74fddcb324adf3
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0

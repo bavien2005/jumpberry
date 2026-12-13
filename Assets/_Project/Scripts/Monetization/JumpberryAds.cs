@@ -65,6 +65,18 @@ namespace PixelAdventure.Monetization
         }
         void Start()
         {
+            if(SceneManager.GetActiveScene().name==PixelAdventure.UI.StartupIntro.SceneName)
+            {SceneManager.sceneLoaded+=AfterStartupIntro;return;}
+            BeginConsentAfterStartup();
+        }
+        void AfterStartupIntro(Scene scene,LoadSceneMode mode)
+        {
+            if(scene.name==PixelAdventure.UI.StartupIntro.SceneName)return;
+            SceneManager.sceneLoaded-=AfterStartupIntro;
+            BeginConsentAfterStartup();
+        }
+        void BeginConsentAfterStartup()
+        {
 #if UNITY_ANDROID && !UNITY_EDITOR
             if(Settings==null||!Settings.Enabled){SetStatus("Quảng cáo đang tắt");return;}
             if(!JumpberryAdsSettings.ValidApp(Settings.androidAppId)){SetStatus("Chưa có App ID AdMob của Jumpberry");return;}
@@ -264,6 +276,7 @@ namespace PixelAdventure.Monetization
         }
         void OnDestroy()
         {
+            SceneManager.sceneLoaded-=AfterStartupIntro;
             if(Instance!=this)return;
             if(active!=null){active.Cancelled=true;Finish(active,RewardOutcome.Cancelled);}
             alive=false;++revision;++interstitialGeneration;

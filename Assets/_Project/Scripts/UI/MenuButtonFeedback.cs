@@ -20,6 +20,12 @@ namespace PixelAdventure.UI
         [SerializeField] private string lockedSoundName;
         [SerializeField] private bool locked;
 
+        [Header("Jump button audio")]
+        [Tooltip("Shared jump-button sound settings. When assigned, replaces both normal click sounds with one sound on press.")]
+        [SerializeField] private JumpButtonSound jumpSound;
+
+        public void SetJumpSound(JumpButtonSound settings) => jumpSound = settings;
+
         private Button button;
         private Vector2 restingPosition;
         private Vector3 restingScale;
@@ -78,7 +84,10 @@ namespace PixelAdventure.UI
             targetScale = restingScale * 0.94f;
             artwork.localScale = targetScale;
             artwork.anchoredPosition = restingPosition + new Vector2(0, -3);
-            Play(pressSoundName, pressSound, 0.8f);
+            if (jumpSound != null)
+                Play(string.Empty, jumpSound.Clip, jumpSound.Volume);
+            else
+                Play(pressSoundName, pressSound, 0.8f);
         }
 
         public void OnPointerUp(PointerEventData eventData)
@@ -116,7 +125,8 @@ namespace PixelAdventure.UI
         {
             pressed = false;
             targetScale = restingScale;
-            Play(locked ? lockedSoundName : releaseSoundName, locked ? lockedSound : releaseSound, 1);
+            if (jumpSound == null)
+                Play(locked ? lockedSoundName : releaseSoundName, locked ? lockedSound : releaseSound, 1);
         }
 
         private void Play(string soundName, AudioClip clip, float volume)

@@ -208,6 +208,9 @@ namespace PixelAdventure.Editor
             SetArtworkRegions(artwork, ControlsPath, new[] { 0, (int)artwork.sprite.rect.width });
             if (key == "Left" || key == "Right")
                 artwork.color = new Color(1, 1, 1, 0.86f);
+            if (key == "Jump")
+                button.GetComponent<MenuButtonFeedback>().SetJumpSound(
+                    AssetDatabase.LoadAssetAtPath<JumpButtonSound>("Assets/_Project/Audio/UI/JumpButtonSound.asset"));
             button.navigation = new Navigation { mode = Navigation.Mode.None };
             return button;
         }

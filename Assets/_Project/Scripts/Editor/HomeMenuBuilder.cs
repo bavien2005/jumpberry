@@ -173,6 +173,8 @@ namespace PixelAdventure.Editor
                 BuildDialog(design, controller);
                 controller.PreviewCharacter(0);
                 controller.CloseDialog();
+                LoadResultsResources();
+                ConfigureHomeSettings(root);
                 PrefabUtility.SaveAsPrefabAssetAndConnect(root, HomeMenuPrefabPath, InteractionMode.AutomatedAction);
                 Require(EditorSceneManager.SaveScene(scene, ScenePath), "Home Menu scene could not be saved.");
                 UpdateBuildSettings();
@@ -286,6 +288,7 @@ namespace PixelAdventure.Editor
         private static void UpdateBuildSettings()
         {
             var paths = new List<string> { ScenePath };
+            if (File.Exists(JumpberryBranding.IntroPath)) paths.Insert(0, JumpberryBranding.IntroPath);
             paths.AddRange(Directory.GetFiles(LevelScenesPath, "Level *.unity", SearchOption.AllDirectories)
                 .Select(path => path.Replace('\\', '/')).OrderBy(path => path));
             paths.AddRange(EditorBuildSettings.scenes.Where(scene => scene.path != ScenePath).Select(scene => scene.path));

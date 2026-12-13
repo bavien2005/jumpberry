@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using PixelAdventure.Gameplay;
@@ -28,7 +28,7 @@ namespace PixelAdventure.Monetization
     {
         sealed class Snapshot
         {
-            public string Scene;public Vector2 Position;public HashSet<string> Fruit;public int Revives,Attempt;public double PlayedSeconds;
+            public string Scene;public Vector2 Position;public HashSet<string> Fruit;public int Revives,Attempt;public double PlayedSeconds;public bool Inverted,HeistTaken;public HashSet<string> Switches,Berries;public Dictionary<string,int> GateHits;public RunawayDoorPuzzle.SavedState RunawayDoor;
         }
         static readonly Dictionary<string,int> attempts=new Dictionary<string,int>();
         static readonly Dictionary<string,int> deaths=new Dictionary<string,int>();
@@ -38,6 +38,13 @@ namespace PixelAdventure.Monetization
         readonly HashSet<string> reached=new HashSet<string>();
         Component[] hazards;
         Vector2 safePoint;
+        bool safeGravityInverted,safeHeistTaken;
+        HashSet<string> safeSwitches=new HashSet<string>(),safeBerries=new HashSet<string>();
+        Dictionary<string,int> safeGateHits=new Dictionary<string,int>();
+        RunawayDoorPuzzle.SavedState safeRunawayDoor;
+        static string StateKey(Component item)
+        {var ids=new List<string>();for(var t=item.transform;t!=null;t=t.parent)ids.Insert(0,t.name);return string.Join("/",ids);}
+        T[] InScene<T>() where T:Component => gameObject.scene.GetRootGameObjects().SelectMany(r=>r.GetComponentsInChildren<T>(true)).ToArray();
         float stableGround,nextPoll;
         double playedSeconds;
         int attempt,revives;
@@ -64,12 +71,20 @@ namespace PixelAdventure.Monetization
             if(configured)return;
             configured=true;level=current;run=owner;
             string scene=gameObject.scene.name;
-            safePoint=level.Player.transform.position;
+            safePoint=level.Player.transform.position;safeGravityInverted=level.Player.IsGravityInverted;
             var restored=pending;pending=null;
             if(restored!=null&&restored.Scene==scene)
             {
                 attempt=restored.Attempt;revives=restored.Revives;playedSeconds=restored.PlayedSeconds;
-                safePoint=restored.Position;collected.UnionWith(restored.Fruit);
+                safePoint=restored.Position;safeGravityInverted=restored.Inverted;collected.UnionWith(restored.Fruit);
+                safeHeistTaken=restored.HeistTaken;level.GetComponent<Chapter3Heist>()?.RestoreTreasure(restored.HeistTaken);
+                safeSwitches=restored.Switches??new HashSet<string>();safeBerries=restored.Berries??new HashSet<string>();
+                foreach(var berry in InScene<GravityBerry>())if(safeBerries.Contains(StateKey(berry)))berry.RestoreConsumed();
+                foreach(var plate in InScene<Chapter3EchoSwitch>())if(safeSwitches.Contains(StateKey(plate)))plate.RestoreLatched();
+                safeGateHits=restored.GateHits??new Dictionary<string,int>();
+                foreach(var gate in InScene<SaboteurGate>())if(safeGateHits.TryGetValue(StateKey(gate),out int hits))gate.RestoreHits(hits);
+                safeRunawayDoor=restored.RunawayDoor;level.GetComponent<RunawayDoorPuzzle>()?.RestoreState(safeRunawayDoor);
+                level.Player.SetGravityInverted(restored.Inverted);
                 level.Player.transform.position=safePoint;
                 level.Player.ProtectFromHazards(3);
                 foreach(var fruit in FindObjectsByType<FruitPickup>(FindObjectsSortMode.None))
@@ -148,7 +163,11 @@ namespace PixelAdventure.Monetization
                 }
             }
             if(stableGround>=.35f&&clear&&Vector2.Distance(safePoint,p.transform.position)>=2&&StandingOnStaticGround(p))
-                safePoint=p.transform.position;
+            {safePoint=p.transform.position;safeGravityInverted=p.IsGravityInverted;safeHeistTaken=level.GetComponent<Chapter3Heist>()?.HasTreasure??false;
+                safeSwitches=new HashSet<string>(InScene<Chapter3EchoSwitch>().Where(x=>x.Latched).Select(StateKey));
+                safeBerries=new HashSet<string>(InScene<GravityBerry>().Where(x=>x.Consumed).Select(StateKey));
+                safeGateHits=InScene<SaboteurGate>().ToDictionary(StateKey,x=>x.Hits);
+                safeRunawayDoor=level.GetComponent<RunawayDoorPuzzle>()?.CaptureState();}
         }
         static bool StandingOnStaticGround(PlayerController player)
         {
@@ -157,7 +176,7 @@ namespace PixelAdventure.Monetization
             for(int i=0;i<n;i++)
             {
                 var c=contacts[i];
-                if(c.normal.y<.65f)continue;
+                if(c.normal.y*player.UpSign<.65f)continue;
                 var other=c.collider.transform.IsChildOf(player.transform)?c.otherCollider:c.collider;
                 if(other!=null&&(other.attachedRigidbody==null||other.attachedRigidbody.bodyType==RigidbodyType2D.Static))return true;
             }
@@ -168,7 +187,7 @@ namespace PixelAdventure.Monetization
         public bool PrepareRevive()
         {
             if(!CanRevive)return false;
-            pending=new Snapshot{Scene=gameObject.scene.name,Position=safePoint,Fruit=new HashSet<string>(collected),Revives=revives+1,Attempt=attempt,PlayedSeconds=playedSeconds};
+            pending=new Snapshot{Scene=gameObject.scene.name,Position=safePoint,Inverted=safeGravityInverted,HeistTaken=safeHeistTaken,RunawayDoor=safeRunawayDoor,GateHits=new Dictionary<string,int>(safeGateHits),Switches=new HashSet<string>(safeSwitches),Berries=new HashSet<string>(safeBerries),Fruit=new HashSet<string>(collected),Revives=revives+1,Attempt=attempt,PlayedSeconds=playedSeconds};
             End("rewarded_revive");return true;
         }
         public void Won()

@@ -1,0 +1,66 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d459aae055314b029d78867f398ae85c, type: 3}
+  m_Name: SaboteurSounds
+  m_EditorClassIdentifier: Assembly-CSharp::PixelAdventure.Gameplay.SaboteurSoundSet
+  sounds:
+  - cue: 0
+    clips:
+    - {fileID: 8300000, guid: e0f8fa80fb357a94ca9b5b392d22d7ae, type: 3}
+    volume: 0.42
+    pitchVariation: 0
+  - cue: 1
+    clips:
+    - {fileID: 8300000, guid: ee5306f4cde79aa43988bbd5054e4ca1, type: 3}
+    volume: 0.6
+    pitchVariation: 0
+  - cue: 2
+    clips:
+    - {fileID: 8300000, guid: 4838f19194d30884abdb4ea5ee1a71e4, type: 3}
+    volume: 0.64
+    pitchVariation: 0.018
+  - cue: 3
+    clips:
+    - {fileID: 8300000, guid: 988ec483352bfce4d96df378dc2c473f, type: 3}
+    - {fileID: 8300000, guid: f1337623c600cfd4ba94c93b7859bda4, type: 3}
+    volume: 0.85
+    pitchVariation: 0.025
+  - cue: 4
+    clips:
+    - {fileID: 8300000, guid: b9612a253b034554382d242772ba6d04, type: 3}
+    volume: 0.65
+    pitchVariation: 0.025
+  - cue: 5
+    clips:
+    - {fileID: 8300000, guid: bd3d28165bc2f064aba3c8f4f71b2966, type: 3}
+    volume: 0.75
+    pitchVariation: 0.018
+  - cue: 6
+    clips:
+    - {fileID: 8300000, guid: 26f6ded33a74d054bbf023cebcc0eafa, type: 3}
+    volume: 0.42
+    pitchVariation: 0
+  - cue: 7
+    clips:
+    - {fileID: 8300000, guid: da42d03ac3f8fe9469e45dea829946b3, type: 3}
+    volume: 0.56
+    pitchVariation: 0.018
+  - cue: 8
+    clips:
+    - {fileID: 8300000, guid: fffc35a68cb81374da3e1f50a60cd4f4, type: 3}
+    volume: 0.5
+    pitchVariation: 0
+  - cue: 9
+    clips:
+    - {fileID: 8300000, guid: 250dcdfbf42e5de4eb852a2d3d3e4929, type: 3}
+    volume: 0.66
+    pitchVariation: 0.018

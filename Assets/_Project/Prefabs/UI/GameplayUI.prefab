@@ -2009,6 +2009,7 @@ MonoBehaviour:
   releaseSoundName: ButtonRelease
   lockedSoundName: ButtonLocked
   locked: 0
+  jumpSound: {fileID: 11400000, guid: 5ff1d3e0b5aa4a269024fe5e49a5c4fb, type: 2}
 --- !u!114 &5020951550857366998
 MonoBehaviour:
   m_ObjectHideFlags: 0
